@@ -125,7 +125,10 @@ class Config:
     update_url: str = (
         "https://raw.githubusercontent.com/ZsetKrisz/steam-game-farmer/main/latest.json"
     )
-    translation_url: str = ""
+    translation_url: str = (
+        "https://raw.githubusercontent.com/ZsetKrisz/steam-game-farmer"
+        "/main/translations/index.json"
+    )
     sort: str = "default"
 
     def validate(self) -> None:
@@ -204,6 +207,6 @@ whitelist = []              # if set, only idle these app ids
 idle_only_played = false    # only idle games that have been played before
 invisible = true            # appear offline in chat while idling
 update_url = "https://raw.githubusercontent.com/ZsetKrisz/steam-game-farmer/main/latest.json"
-translation_url = ""        # index.json listing downloadable translations
+translation_url = "https://raw.githubusercontent.com/ZsetKrisz/steam-game-farmer/main/translations/index.json"
 sort = "default"            # default | mostcards | leastcards
 """
