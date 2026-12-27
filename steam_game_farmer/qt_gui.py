@@ -630,6 +630,7 @@ class MainWindow(QMainWindow):
         self._last_update_check = float(self._state.get("last_update_check") or 0)
         self._update_check_running = False
         self._quitting = False
+        self._close_when_stopped = False
         self._notifications = bool(self._state.get("notifications", False))
 
         self._bridge = Bridge()
@@ -1812,6 +1813,10 @@ class MainWindow(QMainWindow):
                 __app_name__, message, QSystemTrayIcon.MessageIcon.Information, 5000
             )
         self._populate_games()
+        if self._close_when_stopped:
+            self._close_when_stopped = False
+            self._quitting = True
+            self.close()
 
     def _on_tick(self) -> None:
         self._sync_capsules()
@@ -1920,6 +1925,12 @@ class MainWindow(QMainWindow):
         if not self._quitting and self._close_to_tray and self._tray is not None:
             self._save_state()
             self.hide()
+            event.ignore()
+            return
+        if self._running:
+            # Stop the session first; the window closes when it has ended.
+            self._stop_event.set()
+            self._close_when_stopped = True
             event.ignore()
             return
         self._save_state()

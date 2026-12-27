@@ -155,6 +155,7 @@ def install_type() -> str:
 
 
 APPIMAGE_SUFFIXES = (".appimage",)
+MAX_UPDATE_SIZE = 2 * 1024 * 1024 * 1024  # 2 GB uncompressed
 WINDOWS_ARCHIVE_SUFFIXES = (".zip",)
 
 
@@ -214,6 +215,14 @@ def write_windows_update_script(
     if staging.exists():
         shutil.rmtree(staging)
     with zipfile.ZipFile(archive) as archive_file:
+        members = archive_file.infolist()
+        total = sum(member.file_size for member in members)
+        if total > MAX_UPDATE_SIZE:
+            raise UpdateError("The update archive is too large.")
+        for member in members:
+            name = Path(member.filename)
+            if name.is_absolute() or ".." in name.parts:
+                raise UpdateError("The update archive contains an unsafe path.")
         archive_file.extractall(staging)
 
     entries = list(staging.iterdir())

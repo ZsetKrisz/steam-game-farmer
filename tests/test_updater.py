@@ -358,3 +358,34 @@ def test_windows_update_script_cleans_up(tmp_path: Path) -> None:
     content = script.read_text(encoding="utf-8")
     assert "del" in content and "%~f0" in content  # the helper removes itself
     assert not archive.exists()  # the archive is deleted after extraction
+
+
+def test_write_windows_update_script_rejects_unsafe_paths(tmp_path: Path) -> None:
+    import zipfile
+
+    from steam_game_farmer.updater import UpdateError, write_windows_update_script
+
+    install_dir = tmp_path / "Steam Game Farmer"
+    install_dir.mkdir()
+    archive = tmp_path / "evil.zip"
+    with zipfile.ZipFile(archive, "w") as archive_file:
+        archive_file.writestr("../../evil.txt", b"boom")
+
+    with pytest.raises(UpdateError, match="unsafe path"):
+        write_windows_update_script(archive, install_dir, "Steam Game Farmer.exe")
+
+
+def test_write_windows_update_script_rejects_zip_bombs(tmp_path: Path, monkeypatch) -> None:
+    import zipfile
+
+    from steam_game_farmer import updater
+
+    install_dir = tmp_path / "Steam Game Farmer"
+    install_dir.mkdir()
+    archive = tmp_path / "big.zip"
+    with zipfile.ZipFile(archive, "w") as archive_file:
+        archive_file.writestr("Steam Game Farmer/big.bin", b"x" * 4096)
+
+    monkeypatch.setattr(updater, "MAX_UPDATE_SIZE", 1024)
+    with pytest.raises(updater.UpdateError, match="too large"):
+        updater.write_windows_update_script(archive, install_dir, "Steam Game Farmer.exe")

@@ -1,12 +1,9 @@
-# Steam Game Farmer
+# Steam Game Farmer <img src="docs/icon.png" alt="Steam Game Farmer icon" width="96">
 
 Steam Game Farmer farms Steam trading card drops on Linux (and any OS with
 Python): it finds the Steam games that still have trading card drops and keeps
 them "running" until the drops are collected.
 
-<img src="docs/icon.png" alt="Steam Game Farmer icon" width="96">
-
-The original is a Windows C#/WinForms application built on Steamworks.NET.
 It is pure Python and talks to Steam directly with
 [ValvePython/steam](https://github.com/ValvePython/steam) - the Steam client
 does **not** have to be running and no native `steam_api` library is needed.
@@ -318,8 +315,9 @@ notified (update those with your package manager, `pip` or `git pull`).
 
 ## Disclaimer
 
-Automating card drops may violate the Steam Subscriber Agreement. Use at your
-own risk; the authors provide no warranty. This project is not affiliated with
+Automating card drops may violate the Steam Subscriber Agreement.
+Valve is chill about it, but just to be safe: Use at your
+own risk; I provide no warranty. This project is not affiliated with
 Valve.
 
 ## Credits
