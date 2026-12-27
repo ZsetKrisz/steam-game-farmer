@@ -4,6 +4,81 @@ msgid ""
 msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 
+msgid "![Game time boost](game-time-boost.png)"
+msgstr ""
+
+msgid "![The capsule view](capsules.png)"
+msgstr ""
+
+msgid "![The main window](main-window.png)"
+msgstr ""
+
+msgid "# Steam Game Farmer - Manual"
+msgstr ""
+
+msgid "## CLI quick reference"
+msgstr ""
+
+msgid "## Disclaimer"
+msgstr ""
+
+msgid "## Good to know"
+msgstr ""
+
+msgid "## Logging in"
+msgstr ""
+
+msgid "## Modes"
+msgstr ""
+
+msgid "## Settings (cogwheel)"
+msgstr ""
+
+msgid "## The main page"
+msgstr ""
+
+msgid "## The three frontends"
+msgstr ""
+
+msgid "## Troubleshooting"
+msgstr ""
+
+msgid "## Updates"
+msgstr ""
+
+msgid "- **Blacklist**: games that are never farmed. Right-click a capsule to remove\n  it. The blacklist is stored in `blacklist.txt` and shared by the CLI."
+msgstr ""
+
+msgid "- **GTK GUI** (`steam-game-farmer-gui`, Linux) - the full-featured desktop app.\n- **Qt GUI** (`steam-game-farmer-qt`, Windows and Linux) - the same workflow\n  with a native look on Windows.\n- **CLI** (`steam-game-farmer`) - for terminals and scripts."
+msgstr ""
+
+msgid "- **Game time boost**: pick any owned game (search by name or type an app id)\n  and idle it without badge checks - indefinitely or for a set number of\n  minutes. Up to 10 games at once; the chosen games appear as capsules above\n  the list. The start button becomes the stop button while boosting."
+msgstr ""
+
+msgid "- **HTTP 429 from steamcommunity.com**: Steam rate limits the profile page;\n  the program retries with backoff and falls back to saved profile data.\n- **Disconnects while you play**: Steam does not allow two clients to play at\n  once; the idler waits for your client to stop, then reconnects.\n- **Steam Guard keeps asking**: make sure the config folder is writable.\n- **Nothing to idle**: no card drops left on the account."
+msgstr ""
+
+msgid "- **Language** - English / Magyar, or \"More...\" to download more. The GTK\n  version switches immediately, the Qt version needs a restart.\n- **Options**\n  - Close to tray (keep running in the system tray when the window closes)\n  - Save login session (password logins only)\n  - Auto-start farming (starts right after your games load)\n  - Default farming mode\n  - Notifications (desktop notification when a session ends)\n  - Automatic updates + check interval (every start / daily / weekly)\n  - Check for updates now\n  - Available translations / install / export translation files\n  - Delete saved login, delete statistics, clear log\n- **Manual**, **Statistics**, **About**"
+msgstr ""
+
+msgid "- **List**: every game with card drops left. Untick a game to skip it, use the\n  filter entry to search, and the button at the bottom ticks or unticks\n  everything visible. The button on each row adds the game to the blacklist.\n- **Capsules**: the same games as cover art. Green border = being farmed now,\n  yellow = cards left but waiting, red = blacklisted (shown, never farmed).\n  In `single` mode, click a capsule to switch to that game; right-click for a\n  menu (farm now, blacklist, open the badge page)."
+msgstr ""
+
+msgid "- **Password tab**: enter your Steam username and password. Steam Guard codes\n  (email or mobile app) are asked when Steam requires them. The login uses\n  Steam's own authentication flow, so your password is never sent to the\n  game servers directly.\n- **Browser cookies tab**: copy `steamLoginSecure` and `sessionid` from your\n  browser (DevTools -> Application -> Cookies -> steamcommunity.com). Cookies\n  are login credentials - treat them like a password.\n- **Saved session**: only password logins are saved, in\n  `~/.config/steam-game-farmer/refresh_token` (Windows:\n  `%APPDATA%\\steam-game-farmer\\`). If a saved session exists the program logs\n  in automatically at startup. Use \"Delete saved login\" in the Options to\n  remove it."
+msgstr ""
+
+msgid "- AppImage: the program can replace itself and restart.\n- Windows build: a small helper swaps the program folder and restarts it.\n- Package-managed or source installs: you are only notified - update with\n  your package manager, `pip` or `git pull`."
+msgstr ""
+
+msgid "- While your Steam client is playing a game, idling pauses; it resumes about\n  20 seconds after the game is closed.\n- Closing the window while \"Close to tray\" is on hides it; the tray icon's\n  menu brings it back or quits.\n- Checked games, mode and window size are remembered between runs.\n- Card drops are limited per game; new cards may appear when you add games,\n  refund one, or receive booster packs.\n- Log file: `~/.config/steam-game-farmer/steam-game-farmer.log`.\n- Configuration: `~/.config/steam-game-farmer/config.toml`\n  (`steam-game-farmer --example-config` prints a sample)."
+msgstr ""
+
+msgid "- `multi`: idle all selected games at once (Steam allows 32 at most).\n- `single`: idle one game at a time.\n- `fast`: idle all at once for a while, then give each game a short solo\n  burst - that is when drops are handed out."
+msgstr ""
+
+msgid "- blue: ready / not started / finished\n- green: idling\n- yellow: reading badge pages\n- red: disconnected, reconnect failed, or your Steam client is playing a game"
+msgstr ""
+
 msgid "1 drop"
 msgstr ""
 
@@ -47,6 +122,9 @@ msgid "Auto-start farming"
 msgstr ""
 
 msgid "Automatic updates"
+msgstr ""
+
+msgid "Automating card drops may violate the Steam Subscriber Agreement - use at\nyour own risk. Not affiliated with Valve."
 msgstr ""
 
 msgid "Available translations"
@@ -124,6 +202,9 @@ msgstr ""
 msgid "Confirm the login in the Steam mobile app if it asks."
 msgstr ""
 
+msgid "Copyright (c) 2026 Krisztian Zs. <zsetkrisz@gmail.com> - AGPL-3.0-or-later,\nsee LICENSE."
+msgstr ""
+
 msgid "Could not connect to Steam: {result}"
 msgstr ""
 
@@ -173,6 +254,9 @@ msgid "Downloading update {version}..."
 msgstr ""
 
 msgid "Every start"
+msgstr ""
+
+msgid "Everything below applies to both GUIs unless stated otherwise."
 msgstr ""
 
 msgid "Export translation..."
@@ -430,10 +514,16 @@ msgstr ""
 msgid "Start idling"
 msgstr ""
 
+msgid "Start with **Start farming**. The mode selector (`multi`, `single`, `fast`)\nis in the title bar. The countdown shows the next drop check; **Check now**\nshortens it to one second."
+msgstr ""
+
 msgid "Starts idling right after your games load."
 msgstr ""
 
 msgid "Statistics"
+msgstr ""
+
+msgid "Steam Game Farmer farms Steam trading card drops by reporting your games as\n\"being played\" to Steam. It never launches or downloads games, and it only\nneeds your Steam account - no Steam client has to be running."
 msgstr ""
 
 msgid "Steam Game Farmer is up to date."
@@ -520,6 +610,9 @@ msgstr ""
 msgid "The saved session could not be used. Please log in."
 msgstr ""
 
+msgid "The status light tells you what is happening:"
+msgstr ""
+
 msgid "The stored session token is removed. You will have to log in with your password or cookies next time."
 msgstr ""
 
@@ -565,6 +658,9 @@ msgstr ""
 msgid "Update {version} is ready."
 msgstr ""
 
+msgid "Updates are checked against a signed manifest and are only accepted when the\nsignature matches the project's release key; the downloaded file is verified\nagainst its checksum too. Install types are recognised:"
+msgstr ""
+
 msgid "Username"
 msgstr ""
 
@@ -577,10 +673,16 @@ msgstr ""
 msgid "Weekly"
 msgstr ""
 
+msgid "While running, the idler appears offline (\"invisible\") in chat\n(`invisible = false` in the config disables that)."
+msgstr ""
+
 msgid "Whitelist mode - press Ctrl+C to stop."
 msgstr ""
 
 msgid "Window hidden - Steam Game Farmer keeps running in the tray."
+msgstr ""
+
+msgid "```sh\nsteam-game-farmer                     # farm all games with drops left\nsteam-game-farmer --mode single\nsteam-game-farmer --farm 440,570      # game time boost\nsteam-game-farmer --stats\nsteam-game-farmer --check-updates\nsteam-game-farmer --manual\n```"
 msgstr ""
 
 msgid "done"

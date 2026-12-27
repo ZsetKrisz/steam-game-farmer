@@ -1,7 +1,14 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (c) 2026 Krisztian Zs. <zsetkrisz@gmail.com>
 
-"""Az alkalmazásba épített kézikönyv (a csomaghoz mellékelt Markdown-fájlok)."""
+"""Az alkalmazásba épített kézikönyv.
+
+A kézikönyv angol szövege a ``data/MANUAL.md`` fájlban van, bekezdésenként a
+gettext katalógusba kerül, így ugyanazzal a fordításfájllal fordítható, mint a
+felület. A nyelvi kézikönyv ebből áll elő:
+
+    python -m steam_game_farmer.i18n manual --language hu --output MANUAL.hu.md
+"""
 
 from __future__ import annotations
 
@@ -17,19 +24,55 @@ MANUAL_PATH = DATA_DIR / "MANUAL.md"
 IMAGE_RE = re.compile(r"^!\[(?P<caption>[^\]]*)\]\((?P<file>[^)]+)\)\s*$")
 
 
+def is_image_block(block: str) -> bool:
+    return bool(IMAGE_RE.match(block.strip()))
+
+
+def split_blocks(text: str) -> list[str]:
+    """A szöveg bekezdésekre bontása (üres sor választja el őket)."""
+    blocks = []
+    current: list[str] = []
+    for line in text.splitlines():
+        if line.strip():
+            current.append(line)
+        elif current:
+            blocks.append("\n".join(current))
+            current = []
+    if current:
+        blocks.append("\n".join(current))
+    return blocks
+
+
+def manual_source() -> str:
+    try:
+        return MANUAL_PATH.read_text(encoding="utf-8")
+    except OSError:
+        return ""
+
+
+def translatable_blocks() -> list[str]:
+    """A katalógusba kerülő bekezdések (a képfeliratok is fordíthatók)."""
+    return split_blocks(manual_source())
+
+
+def render_manual(language: str | None = None) -> str:
+    """A kézikönyv előállítása egy adott nyelven a katalógusból."""
+    from .i18n import _load_catalog, detect_language
+
+    code = detect_language(language)
+    catalog = _load_catalog(code)
+    blocks = [catalog.gettext(block) for block in split_blocks(manual_source())]
+    return "\n\n".join(blocks) + "\n"
+
+
 def load_manual(path: Path | None = None, language: str | None = None) -> str:
     """A kézikönyv visszaadása, lehetőleg a ``language`` nyelvű fordítással."""
-    if path is None and language:
-        from .i18n import normalize_language
-
-        code = normalize_language(language)
-        translated = DATA_DIR / f"MANUAL.{code}.md"
-        if code and translated.exists():
-            path = translated
-    try:
-        return Path(path or MANUAL_PATH).read_text(encoding="utf-8")
-    except OSError:
-        return "The manual could not be loaded."
+    if path is not None:
+        try:
+            return Path(path).read_text(encoding="utf-8")
+        except OSError:
+            return "The manual could not be loaded."
+    return render_manual(language)
 
 
 def manual_blocks(text: str) -> Iterator[tuple]:

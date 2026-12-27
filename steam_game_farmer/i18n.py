@@ -564,6 +564,13 @@ def main(argv: list[str] | None = None) -> int:
     subparsers.add_parser(
         "update", help="extract + sync + compile in one go"
     )
+    manual = subparsers.add_parser(
+        "manual", help="write the manual for one language from the catalog"
+    )
+    manual.add_argument("--language", required=True, help="language code, e.g. hu")
+    manual.add_argument(
+        "--output", type=Path, help="target file (default: print to stdout)"
+    )
 
     args = parser.parse_args(argv)
     pot_path = LOCALE_DIR / f"{DOMAIN}.pot"
@@ -571,6 +578,10 @@ def main(argv: list[str] | None = None) -> int:
     def do_extract(output: Path) -> None:
         sources = sorted(Path(__file__).resolve().parent.glob("*.py"))
         strings = extract_strings(sources)
+        # The manual is translated through the same catalog.
+        from .manual import translatable_blocks
+
+        strings |= set(translatable_blocks())
         write_pot(strings, output)
         print(f"wrote {len(strings)} message(s) to {output}")
 
@@ -605,6 +616,15 @@ def main(argv: list[str] | None = None) -> int:
         path = create_po(args.language)
         print(f"created {path}")
         print("Translate the msgstr values, then run: python -m steam_game_farmer.i18n compile")
+    elif args.command == "manual":
+        from .manual import render_manual
+
+        content = render_manual(args.language)
+        if args.output:
+            args.output.write_text(content, encoding="utf-8")
+            print(f"wrote {args.output}")
+        else:
+            print(content)
     elif args.command == "update":
         do_extract(pot_path)
         code = do_sync()

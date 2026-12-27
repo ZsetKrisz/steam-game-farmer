@@ -248,7 +248,12 @@ All user-facing strings are wrapped in `_()`. The helper commands are:
 python -m steam_game_farmer.i18n update    # extract + sync all .po files + compile
 python -m steam_game_farmer.i18n status    # translation progress per language
 python -m steam_game_farmer.i18n add de    # create a new language catalog
+python -m steam_game_farmer.i18n manual --language hu   # render the manual
 ```
+
+The manual is translated through the same catalog: its English paragraphs
+(`data/MANUAL.md`) are extracted like any other string, and the `manual`
+command assembles the translated document from the `.po` file.
 
 `sync` merges newly added strings into every catalog without touching existing
 translations (obsolete entries are kept so nothing is lost). No external

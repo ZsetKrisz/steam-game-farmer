@@ -26,9 +26,18 @@ def test_load_manual_missing_file(tmp_path: Path) -> None:
     assert load_manual(path=tmp_path / "nope.md") == "The manual could not be loaded."
 
 
-def test_translated_manuals_exist_for_bundled_languages() -> None:
+def test_manual_source_exists() -> None:
+    # Translations live in the gettext catalog, not in extra manual files.
     assert (DATA_DIR / "MANUAL.md").exists()
-    assert (DATA_DIR / "MANUAL.hu.md").exists()
+
+
+def test_render_manual_matches_the_catalog() -> None:
+    english = load_manual(language="en")
+    hungarian = load_manual(language="hu")
+    assert english != hungarian
+    assert "Bejelentkezés" in hungarian
+    # Image lines are translated too, but point at the same files.
+    assert "(main-window.png)" in hungarian
 
 
 def test_manual_blocks_resolves_images() -> None:

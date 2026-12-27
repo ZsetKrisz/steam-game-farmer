@@ -7,6 +7,81 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "![Game time boost](game-time-boost.png)"
+msgstr "![Játékidő-növelés](game-time-boost.png)"
+
+msgid "![The capsule view](capsules.png)"
+msgstr "![A kapszula nézet](capsules.png)"
+
+msgid "![The main window](main-window.png)"
+msgstr "![A főablak](main-window.png)"
+
+msgid "# Steam Game Farmer - Manual"
+msgstr "# Steam Game Farmer – Kézikönyv"
+
+msgid "## CLI quick reference"
+msgstr "## Parancssori gyorssegédlet"
+
+msgid "## Disclaimer"
+msgstr "## Nyilatkozat"
+
+msgid "## Good to know"
+msgstr "## Jó tudni"
+
+msgid "## Logging in"
+msgstr "## Bejelentkezés"
+
+msgid "## Modes"
+msgstr "## Módok"
+
+msgid "## Settings (cogwheel)"
+msgstr "## Beállítások (fogaskerék)"
+
+msgid "## The main page"
+msgstr "## A főoldal"
+
+msgid "## The three frontends"
+msgstr "## A három felület"
+
+msgid "## Troubleshooting"
+msgstr "## Hibaelhárítás"
+
+msgid "## Updates"
+msgstr "## Frissítések"
+
+msgid "- **Blacklist**: games that are never farmed. Right-click a capsule to remove\n  it. The blacklist is stored in `blacklist.txt` and shared by the CLI."
+msgstr "- **Tiltólista**: soha nem farmolt játékok. Jobb klikkel egy kapszulán\n  eltávolíthatod. A tiltólista a `blacklist.txt`-ben tárolódik, és a\n  parancssori verzió is ugyanezt használja."
+
+msgid "- **GTK GUI** (`steam-game-farmer-gui`, Linux) - the full-featured desktop app.\n- **Qt GUI** (`steam-game-farmer-qt`, Windows and Linux) - the same workflow\n  with a native look on Windows.\n- **CLI** (`steam-game-farmer`) - for terminals and scripts."
+msgstr "- **GTK felület** (`steam-game-farmer-gui`, Linux) – a teljes asztali alkalmazás.\n- **Qt felület** (`steam-game-farmer-qt`, Windows és Linux) – ugyanaz a\n  munkafolyamat, Windows alatt natív megjelenéssel.\n- **Parancssor** (`steam-game-farmer`) – terminálokhoz és szkriptekhez."
+
+msgid "- **Game time boost**: pick any owned game (search by name or type an app id)\n  and idle it without badge checks - indefinitely or for a set number of\n  minutes. Up to 10 games at once; the chosen games appear as capsules above\n  the list. The start button becomes the stop button while boosting."
+msgstr "- **Játékidő-növelés**: válassz bármelyik birtokolt játékot (névkeresés vagy\n  app id beírása), és farmold kitűző-ellenőrzés nélkül – korlátlanul vagy\n  megadott percig. Egyszerre legfeljebb 10 játékot; a kiválasztottak kapszulaként\n  megjelennek a lista felett. Farmolás közben az indító gomb a leállító gomb lesz."
+
+msgid "- **HTTP 429 from steamcommunity.com**: Steam rate limits the profile page;\n  the program retries with backoff and falls back to saved profile data.\n- **Disconnects while you play**: Steam does not allow two clients to play at\n  once; the idler waits for your client to stop, then reconnects.\n- **Steam Guard keeps asking**: make sure the config folder is writable.\n- **Nothing to idle**: no card drops left on the account."
+msgstr "- **HTTP 429 a steamcommunity.com-ról**: a Steam korlátozza a profiloldalt; a\n  program növekvő várakozással újrapróbálja, és a mentett profiladatokra esik vissza.\n- **Lecsatlakozás játék közben**: a Steam nem enged két klienst egyszerre\n  játszani; az idler megvárja, míg a kliensed befejezi, majd újracsatlakozik.\n- **Folyton Steam Guard kódot kér**: a konfigurációs mappának írhatónak kell lennie.\n- **Nincs mit farmolni**: a fiókon nincs több hátralévő kártyadrop."
+
+msgid "- **Language** - English / Magyar, or \"More...\" to download more. The GTK\n  version switches immediately, the Qt version needs a restart.\n- **Options**\n  - Close to tray (keep running in the system tray when the window closes)\n  - Save login session (password logins only)\n  - Auto-start farming (starts right after your games load)\n  - Default farming mode\n  - Notifications (desktop notification when a session ends)\n  - Automatic updates + check interval (every start / daily / weekly)\n  - Check for updates now\n  - Available translations / install / export translation files\n  - Delete saved login, delete statistics, clear log\n- **Manual**, **Statistics**, **About**"
+msgstr "- **Nyelv** – English / Magyar, vagy „Továbbiak...” a letölthető fordításokhoz.\n  A GTK verzió azonnal vált, a Qt verzióhoz újraindítás kell.\n- **Beállítások**\n  - Bezáráskor a tálcára (a rendszertálcán tovább fut)\n  - Bejelentkezés mentése (csak jelszavas belépésnél)\n  - Farmolás automatikus indítása (a játékok betöltése után)\n  - Alapértelmezett farmolási mód\n  - Értesítések (asztali értesítés a munkamenet végén)\n  - Automatikus frissítések + ellenőrzési időköz (minden indításkor / naponta /\n    hetente)\n  - Frissítés keresése most\n  - Elérhető fordítások / fordításfájl telepítése és exportálása\n  - Mentett bejelentkezés törlése, statisztika törlése, napló törlése\n- **Kézikönyv**, **Statisztika**, **Névjegy**"
+
+msgid "- **List**: every game with card drops left. Untick a game to skip it, use the\n  filter entry to search, and the button at the bottom ticks or unticks\n  everything visible. The button on each row adds the game to the blacklist.\n- **Capsules**: the same games as cover art. Green border = being farmed now,\n  yellow = cards left but waiting, red = blacklisted (shown, never farmed).\n  In `single` mode, click a capsule to switch to that game; right-click for a\n  menu (farm now, blacklist, open the badge page)."
+msgstr "- **Lista**: minden játék, amelynél még van hátralévő kártya. A pipa\n  levételével kihagyhatsz egy játékot, a szűrőmezőben kereshetsz, az alján lévő\n  gomb pedig az összes látható játékot be- vagy kipipálja. A sorok gombja a\n  tiltólistára teszi a játékot.\n- **Kapszulák**: ugyanezek a játékok borítóképpel. Zöld keret = éppen farmolunk,\n  sárga = van még kártya, de várakozik, piros = tiltólistán van (látszik, de\n  soha nem farmoljuk). `single` módban kattints egy kapszulára az adott játékra\n  váltáshoz; jobb klikkre menü nyílik (farmolás most, tiltólista, kitűzőoldal\n  megnyitása)."
+
+msgid "- **Password tab**: enter your Steam username and password. Steam Guard codes\n  (email or mobile app) are asked when Steam requires them. The login uses\n  Steam's own authentication flow, so your password is never sent to the\n  game servers directly.\n- **Browser cookies tab**: copy `steamLoginSecure` and `sessionid` from your\n  browser (DevTools -> Application -> Cookies -> steamcommunity.com). Cookies\n  are login credentials - treat them like a password.\n- **Saved session**: only password logins are saved, in\n  `~/.config/steam-game-farmer/refresh_token` (Windows:\n  `%APPDATA%\\steam-game-farmer\\`). If a saved session exists the program logs\n  in automatically at startup. Use \"Delete saved login\" in the Options to\n  remove it."
+msgstr "- **Jelszó fül**: add meg a Steam felhasználónevedet és a jelszavadat. Ha a\n  Steam kéri, Steam Guard kódot (e-mail vagy mobil app) kell megadnod. A\n  bejelentkezés a Steam saját hitelesítési folyamatát használja, a jelszó nem\n  közvetlenül a játékszervereknek megy.\n- **Böngészősütik fül**: másold ki a `steamLoginSecure` és `sessionid` sütiket a\n  böngésződből (Fejlesztői eszközök -> Application -> Cookies ->\n  steamcommunity.com). A sütik bejelentkezési adatok – kezeld őket jelszóként.\n- **Mentett munkamenet**: csak a jelszavas bejelentkezést menti a program, a\n  `~/.config/steam-game-farmer/refresh_token` fájlba (Windows:\n  `%APPDATA%\\steam-game-farmer\\`). Ha van mentett munkamenet, indításkor\n  automatikusan bejelentkezik. A „Mentett bejelentkezés törlése” opcióval\n  távolítható el."
+
+msgid "- AppImage: the program can replace itself and restart.\n- Windows build: a small helper swaps the program folder and restarts it.\n- Package-managed or source installs: you are only notified - update with\n  your package manager, `pip` or `git pull`."
+msgstr "- AppImage: a program lecserélheti önmagát, és újraindul.\n- Windows build: egy kis segédszkript cseréli le a program mappáját, és indítja újra.\n- Csomagkezelővel vagy forrásból telepített verzió: csak értesítést kapsz –\n  frissíts a csomagkezelőddel, `pip`-pel vagy `git pull`-lal."
+
+msgid "- While your Steam client is playing a game, idling pauses; it resumes about\n  20 seconds after the game is closed.\n- Closing the window while \"Close to tray\" is on hides it; the tray icon's\n  menu brings it back or quits.\n- Checked games, mode and window size are remembered between runs.\n- Card drops are limited per game; new cards may appear when you add games,\n  refund one, or receive booster packs.\n- Log file: `~/.config/steam-game-farmer/steam-game-farmer.log`.\n- Configuration: `~/.config/steam-game-farmer/config.toml`\n  (`steam-game-farmer --example-config` prints a sample)."
+msgstr "- Amíg a Steam kliensedben egy játék fut, a farmolás szünetel; a játék\n  bezárása után kb. 20 másodperccel folytatódik.\n- Ha a „Bezáráskor a tálcára” be van kapcsolva, az ablak bezárása elrejti a\n  programot; a tálcaikon menüjéből hozhatod vissza vagy léphetsz ki.\n- A bepipált játékokat, a módot és az ablakméretet megjegyzi a következő indításig.\n- A kártya-drop játékonként korlátozott; új kártyák jelenhetnek meg új játék\n  hozzáadásakor, visszatérítéskor vagy booster csomag érkezésekor.\n- Naplófájl: `~/.config/steam-game-farmer/steam-game-farmer.log`.\n- Konfiguráció: `~/.config/steam-game-farmer/config.toml` (a\n  `steam-game-farmer --example-config` mintát ír ki)."
+
+msgid "- `multi`: idle all selected games at once (Steam allows 32 at most).\n- `single`: idle one game at a time.\n- `fast`: idle all at once for a while, then give each game a short solo\n  burst - that is when drops are handed out."
+msgstr "- `multi`: az összes kiválasztott játékot egyszerre idlizni (a Steam legfeljebb\n  32-őt enged).\n- `single`: egyszerre egy játékot.\n- `fast`: egy ideig egyszerre mindet, majd mindegyik játék kap egy rövid egyéni\n  kört – ekkor osztja ki a Steam a kártyákat."
+
+msgid "- blue: ready / not started / finished\n- green: idling\n- yellow: reading badge pages\n- red: disconnected, reconnect failed, or your Steam client is playing a game"
+msgstr "- kék: kész / még nem indult / befejeződött\n- zöld: farmolás folyamatban\n- sárga: kitűzőoldalak olvasása\n- piros: lecsatlakoztunk, nem sikerült újracsatlakozni, vagy a Steam kliensedben\n  játék fut"
+
 msgid "1 drop"
 msgstr "1 kártya"
 
@@ -51,6 +126,9 @@ msgstr "Farmolás automatikus indítása"
 
 msgid "Automatic updates"
 msgstr "Automatikus frissítések"
+
+msgid "Automating card drops may violate the Steam Subscriber Agreement - use at\nyour own risk. Not affiliated with Valve."
+msgstr "A kártya-dropok automatizálása sértheti a Steam előfizetői szerződést – saját\nfelelősségre használd. Nem áll kapcsolatban a Valve-lel."
 
 msgid "Available translations"
 msgstr "Elérhető fordítások"
@@ -127,6 +205,9 @@ msgstr "Kód e-mailből vagy a mobilalkalmazásból"
 msgid "Confirm the login in the Steam mobile app if it asks."
 msgstr "Ha a Steam mobilalkalmazás kéri, erősítsd meg ott a bejelentkezést."
 
+msgid "Copyright (c) 2026 Krisztian Zs. <zsetkrisz@gmail.com> - AGPL-3.0-or-later,\nsee LICENSE."
+msgstr "Copyright (c) 2026 Krisztian Zs. <zsetkrisz@gmail.com> – AGPL-3.0-or-later,\nlásd a LICENSE fájlt."
+
 msgid "Could not connect to Steam: {result}"
 msgstr "Nem sikerült csatlakozni a Steamhez: {result}"
 
@@ -177,6 +258,9 @@ msgstr "A(z) {version} frissítés letöltése..."
 
 msgid "Every start"
 msgstr "Minden indításkor"
+
+msgid "Everything below applies to both GUIs unless stated otherwise."
+msgstr "Az alábbiak mindkét grafikus felületre vonatkoznak, kivéve, ha külön jelezzük."
 
 msgid "Export translation..."
 msgstr "Fordítás exportálása..."
@@ -433,11 +517,17 @@ msgstr "Farmolás indítása"
 msgid "Start idling"
 msgstr "Farmolás indítása"
 
+msgid "Start with **Start farming**. The mode selector (`multi`, `single`, `fast`)\nis in the title bar. The countdown shows the next drop check; **Check now**\nshortens it to one second."
+msgstr "Indítsd a **Farmolás indítása** gombbal. A módválasztó (`multi`, `single`,\n`fast`) a címsorban van. A visszaszámláló a következő kártyaellenőrzést mutatja,\naz **Ellenőrzés most** gombbal egy másodpercre rövidíthető."
+
 msgid "Starts idling right after your games load."
 msgstr "A játékok betöltése után azonnal elkezdi a farmolást."
 
 msgid "Statistics"
 msgstr "Statisztika"
+
+msgid "Steam Game Farmer farms Steam trading card drops by reporting your games as\n\"being played\" to Steam. It never launches or downloads games, and it only\nneeds your Steam account - no Steam client has to be running."
+msgstr "A Steam Game Farmer a Steam gyűjtőkártya-dropjaidat farmolja azzal, hogy a\njátékaidat „játszottként” jelenti a Steamnek. Soha nem indít és nem tölt le\njátékokat, és csak a Steam-fiókodra van szüksége – a Steam kliensnek nem\nkell futnia."
 
 msgid "Steam Game Farmer is up to date."
 msgstr "A Steam Game Farmer naprakész."
@@ -523,6 +613,9 @@ msgstr "A másik Steam-munkamenet befejezte a játékot; folytatás {seconds} m�
 msgid "The saved session could not be used. Please log in."
 msgstr "A mentett munkamenetet nem sikerült használni. Kérlek, jelentkezz be."
 
+msgid "The status light tells you what is happening:"
+msgstr "Az állapotfény megmutatja, mi történik:"
+
 msgid "The stored session token is removed. You will have to log in with your password or cookies next time."
 msgstr "A tárolt munkamenet-token törlődik. Legközelebb jelszóval vagy sütikkel kell bejelentkezned."
 
@@ -568,6 +661,9 @@ msgstr "A(z) {version} frissítés letöltve ide: {path}. Zárd be a programot, 
 msgid "Update {version} is ready."
 msgstr "A(z) {version} frissítés készen áll."
 
+msgid "Updates are checked against a signed manifest and are only accepted when the\nsignature matches the project's release key; the downloaded file is verified\nagainst its checksum too. Install types are recognised:"
+msgstr "A frissítéseket aláírt manifest alapján keresi a program, és csak akkor fogadja\nel őket, ha az aláírás a projekt kiadási kulcsához tartozik; a letöltött fájlt\naz ellenőrző összegéhez is hasonlítja. A telepítés módját felismeri:"
+
 msgid "Username"
 msgstr "Felhasználónév"
 
@@ -580,11 +676,17 @@ msgstr "{seconds} másodperc várakozás újracsatlakozás előtt."
 msgid "Weekly"
 msgstr "Hetente"
 
+msgid "While running, the idler appears offline (\"invisible\") in chat\n(`invisible = false` in the config disables that)."
+msgstr "Futás közben az idler „láthatatlan” (offline) állapotban jelenik meg a chatben\n(a `invisible = false` beállítással kikapcsolható)."
+
 msgid "Whitelist mode - press Ctrl+C to stop."
 msgstr "Fehérlista mód – a leállításhoz nyomd meg a Ctrl+C-t."
 
 msgid "Window hidden - Steam Game Farmer keeps running in the tray."
 msgstr "Az ablak elrejtve – a Steam Game Farmer tovább fut a tálcán."
+
+msgid "```sh\nsteam-game-farmer                     # farm all games with drops left\nsteam-game-farmer --mode single\nsteam-game-farmer --farm 440,570      # game time boost\nsteam-game-farmer --stats\nsteam-game-farmer --check-updates\nsteam-game-farmer --manual\n```"
+msgstr "```sh\nsteam-game-farmer                     # minden hátralévő kártyás játék farmolása\nsteam-game-farmer --mode single\nsteam-game-farmer --farm 440,570      # játékidő-növelés\nsteam-game-farmer --stats\nsteam-game-farmer --check-updates\nsteam-game-farmer --manual\n```"
 
 msgid "done"
 msgstr "kész"
