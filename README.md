@@ -235,7 +235,7 @@ offered languages and downloads them with one click. The index format is:
 
 ```json
 {"translations": [
-  {"language": "de", "name": "Deutsch", "url": "https://example.com/de.po", "version": 1}
+  {"language": "de", "name": "Deutsch", "author": "Someone", "url": "https://example.com/de.po", "version": 1}
 ]}
 ```
 

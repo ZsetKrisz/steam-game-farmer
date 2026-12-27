@@ -186,6 +186,7 @@ class TranslationEntry:
     name: str
     url: str
     version: int = 0
+    author: str = ""
 
 
 def parse_translation_index(
@@ -217,6 +218,7 @@ def parse_translation_index(
                 name=str(item.get("name") or language_name(language)),
                 url=url,
                 version=version,
+                author=str(item.get("author") or ""),
             )
         )
     return entries

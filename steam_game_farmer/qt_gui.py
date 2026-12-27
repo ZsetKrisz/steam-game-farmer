@@ -955,6 +955,10 @@ class MainWindow(QMainWindow):
             action.triggered.connect(lambda _checked, lang=code: self._change_language(lang))
             language_menu.addAction(action)
             self._language_actions[code] = action
+        language_menu.addSeparator()
+        more_action = QAction(_("More..."), self)
+        more_action.triggered.connect(self._show_translation_browser)
+        language_menu.addAction(more_action)
 
         menu.addSeparator()
         options_action = QAction(_("Options"), self)
@@ -2118,6 +2122,9 @@ class MainWindow(QMainWindow):
         self._append_log(_("Deleted the session statistics."))
 
     def _on_available_translations(self) -> None:
+        self._show_translation_browser()
+
+    def _show_translation_browser(self) -> None:
         if not self._config.translation_url:
             self._append_log(
                 _(
@@ -2149,18 +2156,35 @@ class MainWindow(QMainWindow):
                 _("No translations are available."),
             )
             return
-        names = [f"{entry.name} ({entry.language})" for entry in entries]
-        choice, ok = QInputDialog.getItem(
-            self,
-            _("Available translations"),
-            _("Choose a language:"),
-            names,
-            0,
-            False,
+
+        dialog = QDialog(self)
+        dialog.setWindowTitle(_("Available translations"))
+        dialog.resize(480, 420)
+        layout = QVBoxLayout(dialog)
+
+        list_widget = QListWidget()
+        for entry in entries:
+            label = f"{entry.name} ({entry.language})"
+            if entry.author:
+                label += f" \u2013 {entry.author}"
+            item = QListWidgetItem(label)
+            item.setData(Qt.ItemDataRole.UserRole, entry)
+            list_widget.addItem(item)
+        layout.addWidget(list_widget)
+
+        download = QPushButton(_("Download"))
+        download.clicked.connect(
+            lambda: self._download_chosen_translation(list_widget, dialog)
         )
-        if not ok:
+        layout.addWidget(download)
+        dialog.exec()
+
+    def _download_chosen_translation(self, list_widget, dialog) -> None:
+        item = list_widget.currentItem()
+        if item is None:
             return
-        entry = entries[names.index(choice)]
+        entry = item.data(Qt.ItemDataRole.UserRole)
+        dialog.accept()
         self._append_log(
             _("Downloading the translation for {language}...").format(
                 language=language_name(entry.language)

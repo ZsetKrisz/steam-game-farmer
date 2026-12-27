@@ -820,15 +820,27 @@ class IdleMasterWindow(Gtk.ApplicationWindow):
         language_row.append(language_label)
 
         codes = list(dict.fromkeys(["en", *available_languages()]))
-        self.language_dropdown = Gtk.DropDown.new_from_strings(
-            [language_name(code) for code in codes]
-        )
-        if current_language() in codes:
-            self.language_dropdown.set_selected(codes.index(current_language()))
+        labels = [language_name(code) for code in codes] + [_("More...")]
+        self.language_dropdown = Gtk.DropDown.new_from_strings(labels)
+        current_index = codes.index(current_language()) if current_language() in codes else 0
+        self.language_dropdown.set_selected(current_index)
+
+        changing = {"busy": False}
 
         def on_language_selected(dropdown, _param):
+            selected = dropdown.get_selected()
+            if selected == len(codes):
+                # "More...": open the browser and keep the current language.
+                changing["busy"] = True
+                dropdown.set_selected(current_index)
+                changing["busy"] = False
+                popover.popdown()
+                self._show_translation_browser()
+                return
+            if changing["busy"]:
+                return
             popover.popdown()
-            GLib.idle_add(self._change_language, codes[dropdown.get_selected()])
+            GLib.idle_add(self._change_language, codes[selected])
 
         self.language_dropdown.connect("notify::selected", on_language_selected)
         language_row.append(self.language_dropdown)
@@ -2974,6 +2986,37 @@ class IdleMasterWindow(Gtk.ApplicationWindow):
         window.set_child(box)
         window.present()
 
+    def _show_translation_browser(self) -> None:
+        window = Gtk.Window(transient_for=self, modal=True)
+        window.set_title(_("Available translations"))
+        window.set_default_size(480, 420)
+
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
+        box.set_margin_top(12)
+        box.set_margin_bottom(12)
+        box.set_margin_start(12)
+        box.set_margin_end(12)
+
+        self.translation_list = Gtk.ListBox()
+        self.translation_list.set_selection_mode(Gtk.SelectionMode.NONE)
+        scroll = Gtk.ScrolledWindow()
+        scroll.set_child(self.translation_list)
+        scroll.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
+        scroll.set_vexpand(True)
+        box.append(scroll)
+
+        hint = Gtk.Label(
+            label=_("Translations are downloaded from the project's index."),
+            xalign=0,
+            wrap=True,
+        )
+        hint.add_css_class("dim-label")
+        box.append(hint)
+
+        window.set_child(box)
+        window.present()
+        self._fetch_translations()
+
     def _fetch_translations(self) -> None:
         if not self._config.translation_url:
             self._append_log(
@@ -3013,9 +3056,10 @@ class IdleMasterWindow(Gtk.ApplicationWindow):
             row_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
             row_box.set_margin_top(3)
             row_box.set_margin_bottom(3)
-            row_box.append(
-                Gtk.Label(label=f"{entry.name} ({entry.language})", xalign=0, hexpand=True)
-            )
+            label = f"{entry.name} ({entry.language})"
+            if entry.author:
+                label += f" \u2013 {entry.author}"
+            row_box.append(Gtk.Label(label=label, xalign=0, hexpand=True))
             button = Gtk.Button(label=_("Download"))
             button.connect(
                 "clicked",

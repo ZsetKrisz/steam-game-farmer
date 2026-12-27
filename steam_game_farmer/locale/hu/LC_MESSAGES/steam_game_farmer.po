@@ -109,9 +109,6 @@ msgstr "Frissítések keresése..."
 msgid "Checking in 00:01..."
 msgstr "Ellenőrzés 00:01 múlva..."
 
-msgid "Choose a language:"
-msgstr "Válassz nyelvet:"
-
 msgid "Choose a translation file"
 msgstr "Válassz fordításfájlt"
 
@@ -315,6 +312,9 @@ msgstr "Kézikönyv"
 
 msgid "Mode"
 msgstr "Mód"
+
+msgid "More..."
+msgstr "Továbbiak..."
 
 msgid "Next check in {clock}"
 msgstr "Következő ellenőrzés: {clock}"
@@ -541,6 +541,9 @@ msgstr "Fordításfájlok (*.po, *.mo)"
 msgid "Translation files are stored in {path} and loaded on startup."
 msgstr "A fordításfájlok itt találhatók: {path}, és indításkor töltődnek be."
 
+msgid "Translations are downloaded from the project's index."
+msgstr "A fordítások a projekt indexéből töltődnek le."
+
 msgid "Untick all"
 msgstr "Összes kijelölésének törlése"
 
@@ -684,3 +687,6 @@ msgstr "{prompt} (az előző kód hibás volt)"
 
 msgid "{sessions} session(s), {cards} card(s), {duration} idled in total."
 msgstr "{sessions} munkamenet, {cards} kártya, összesen {duration} farmolás."
+
+msgid "Choose a language:"
+msgstr "Válassz nyelvet:"

@@ -339,3 +339,17 @@ def test_normalize_language_rejects_paths() -> None:
     assert normalize_language("../evil") == ""
     assert normalize_language("a/b") == ""
     assert normalize_language("hu_HU.UTF-8") == "hu"
+
+
+def test_parse_translation_index_reads_the_author() -> None:
+    payload = {
+        "translations": [
+            {
+                "language": "de",
+                "url": "https://example.com/de.po",
+                "author": "Jemand",
+            }
+        ]
+    }
+    entries = parse_translation_index(payload)
+    assert entries[0].author == "Jemand"
