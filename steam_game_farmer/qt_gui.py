@@ -9,6 +9,7 @@ happens on a single worker thread; the UI only reacts to Qt signals.
 
 from __future__ import annotations
 
+import os
 import queue
 import sys
 import threading
@@ -105,7 +106,18 @@ from .state import (
     state_file,
 )
 from .steam_client import SteamBackend
-from .updater import check_for_update, install_hint, install_type, update_due
+from .updater import (
+    check_for_update,
+    download_update,
+    install_appimage,
+    install_hint,
+    install_type,
+    launch_windows_helper,
+    restart_appimage,
+    self_install_supported,
+    update_due,
+    write_windows_update_script,
+)
 
 MODES = ("multi", "single", "fast")
 FARMER_MAX_GAMES = 10
@@ -537,6 +549,8 @@ class Bridge(QObject):
     logout_done = Signal()
     translations = Signal(object)
     translation_installed = Signal(str)
+    update_available = Signal(object)
+    update_downloaded = Signal(object)
 
 
 class QtConsole(Console):
@@ -974,6 +988,8 @@ class MainWindow(QMainWindow):
         self._bridge.logout_done.connect(self._logout_done)
         self._bridge.translations.connect(self._on_translations_fetched)
         self._bridge.translation_installed.connect(self._on_translation_installed)
+        self._bridge.update_available.connect(self._on_update_available)
+        self._bridge.update_downloaded.connect(self._on_update_downloaded)
 
     # -- helpers ---------------------------------------------------------
 
@@ -2429,6 +2445,73 @@ class MainWindow(QMainWindow):
         self._console.line(_("Update available: {version}").format(version=info.version))
         self._console.line(info.url)
         self._console.line(install_hint(install_type()))
+        self._bridge.update_available.emit(info)
+
+    def _on_update_available(self, info) -> None:
+        answer = QMessageBox.question(
+            self,
+            _("Update available: {version}").format(version=info.version),
+            _("Download the new version now?"),
+        )
+        if answer != QMessageBox.StandardButton.Yes:
+            return
+        self._append_log(
+            _("Downloading update {version}...").format(version=info.version)
+        )
+        self._worker.submit(lambda: self._download_update_job(info))
+
+    def _download_update_job(self, info) -> None:
+        try:
+            path = download_update(info, config_dir() / "updates")
+        except Exception as exc:  # noqa: BLE001 - reported in the GUI
+            self._console.line(
+                _("warning: could not download the update: {message}").format(
+                    message=exc
+                )
+            )
+            return
+        self._bridge.update_downloaded.emit(str(path))
+
+    def _on_update_downloaded(self, path) -> None:
+        path = Path(path)
+        kind = install_type()
+        if not self_install_supported(kind, path):
+            self._append_log(
+                _("Update downloaded to {path}. Close the program and install it.").format(
+                    path=path
+                )
+            )
+            return
+
+        answer = QMessageBox.question(
+            self,
+            _("Update downloaded"),
+            _("Restart the program now to install it?"),
+        )
+        if answer != QMessageBox.StandardButton.Yes:
+            return
+
+        try:
+            if kind == "appimage":
+                current = Path(os.environ["APPIMAGE"])
+                install_appimage(path, current)
+                restart_appimage(current)
+            elif kind == "windows":
+                script = write_windows_update_script(
+                    path,
+                    Path(sys.executable).parent,
+                    Path(sys.executable).name,
+                )
+                launch_windows_helper(script)
+                self._quitting = True
+                self.close()
+                QApplication.quit()
+        except OSError as exc:
+            self._append_log(
+                _("warning: could not install the update: {message}").format(
+                    message=exc
+                )
+            )
 
     # -- saved login (auto login) ---------------------------------------------
 

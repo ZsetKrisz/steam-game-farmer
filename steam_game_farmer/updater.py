@@ -14,8 +14,11 @@ import base64
 import hashlib
 import json
 import os
+import shutil
+import subprocess
 import sys
 import time
+import zipfile
 from dataclasses import dataclass
 from pathlib import Path
 from urllib.parse import urlparse
@@ -149,6 +152,95 @@ def install_type() -> str:
     ):
         return "package"
     return "source"
+
+
+APPIMAGE_SUFFIXES = (".appimage",)
+WINDOWS_ARCHIVE_SUFFIXES = (".zip",)
+
+
+def self_install_supported(kind: str, artifact: Path) -> bool:
+    """Whether this install type can update itself from the artifact."""
+    name = Path(artifact).name.lower()
+    if kind == "appimage":
+        return name.endswith(APPIMAGE_SUFFIXES)
+    if kind == "windows":
+        return name.endswith(WINDOWS_ARCHIVE_SUFFIXES)
+    return False
+
+
+def install_appimage(artifact: Path, current: Path) -> Path:
+    """Replace the running AppImage with the downloaded one.
+
+    A running executable cannot be overwritten, but it can be renamed, so the
+    old file is moved aside first. Returns the backup path.
+    """
+    artifact = Path(artifact)
+    current = Path(current)
+    artifact.chmod(0o755)
+    backup = current.with_name(current.name + ".old")
+    backup.unlink(missing_ok=True)
+    os.replace(current, backup)
+    try:
+        os.replace(artifact, current)
+    except OSError:
+        os.replace(backup, current)
+        raise
+    return backup
+
+
+def restart_appimage(path: Path) -> None:
+    """Replace this process with the (new) AppImage."""
+    os.execv(str(path), [str(path), *sys.argv[1:]])
+
+
+def write_windows_update_script(
+    archive: Path, install_dir: Path, exe_name: str
+) -> Path:
+    """Extract the new version next to the install and write the swap helper.
+
+    The helper waits for this process to exit, replaces the program folder
+    and starts the new version.
+    """
+    install_dir = Path(install_dir)
+    staging = install_dir.with_name(install_dir.name + ".new")
+    if staging.exists():
+        shutil.rmtree(staging)
+    with zipfile.ZipFile(archive) as archive_file:
+        archive_file.extractall(staging)
+
+    entries = list(staging.iterdir())
+    if len(entries) == 1 and entries[0].is_dir():
+        # Archives usually wrap everything in one folder - flatten it so the
+        # helper can move the staging directory as a whole.
+        inner = entries[0]
+        for item in list(inner.iterdir()):
+            shutil.move(str(item), str(staging / item.name))
+        inner.rmdir()
+
+    script = install_dir.with_name("update_steam_game_farmer.cmd")
+    script.write_text(
+        "@echo off\n"
+        "timeout /t 2 /nobreak >NUL\n"
+        ":wait\n"
+        f'rmdir /s /q "{install_dir}" 2>NUL\n'
+        f'if exist "{install_dir}" (\n'
+        "  timeout /t 1 /nobreak >NUL\n"
+        "  goto wait\n"
+        ")\n"
+        f'move "{staging}" "{install_dir}" >NUL\n'
+        f'start "" "{install_dir / exe_name}"\n',
+        encoding="utf-8",
+    )
+    return script
+
+
+def launch_windows_helper(script: Path) -> None:
+    """Run the swap helper detached from this process."""
+    subprocess.Popen(
+        ["cmd", "/c", str(script)],
+        creationflags=0x00000008 | 0x00000200,  # DETACHED_PROCESS | NEW_PROCESS_GROUP
+        close_fds=True,
+    )
 
 
 def install_hint(kind: str) -> str:

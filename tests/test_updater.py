@@ -240,3 +240,82 @@ def test_install_type_package(monkeypatch) -> None:
         lambda *_args: Path("/usr/lib/python3.14/site-packages/steam_game_farmer/updater.py"),
     )
     assert install_type() == "package"
+
+
+def test_self_install_supported() -> None:
+    from steam_game_farmer.updater import self_install_supported
+
+    assert self_install_supported("appimage", Path("Steam_Game_Farmer.AppImage"))
+    assert not self_install_supported("appimage", Path("update.whl"))
+    assert self_install_supported("windows", Path("SteamGameFarmer-win64.zip"))
+    assert not self_install_supported("windows", Path("update.whl"))
+    assert not self_install_supported("package", Path("x.AppImage"))
+    assert not self_install_supported("source", Path("x.zip"))
+
+
+def test_install_appimage_swaps_files(tmp_path: Path) -> None:
+    from steam_game_farmer.updater import install_appimage
+
+    current = tmp_path / "Steam_Game_Farmer.AppImage"
+    current.write_bytes(b"old version")
+    artifact = tmp_path / "download" / "Steam_Game_Farmer_new.AppImage"
+    artifact.parent.mkdir()
+    artifact.write_bytes(b"new version")
+
+    backup = install_appimage(artifact, current)
+
+    assert current.read_bytes() == b"new version"
+    assert backup.read_bytes() == b"old version"
+    assert current.stat().st_mode & 0o111  # executable
+    assert not artifact.exists()
+
+
+def test_install_appimage_restores_on_failure(tmp_path: Path, monkeypatch) -> None:
+    from steam_game_farmer import updater
+
+    current = tmp_path / "Steam_Game_Farmer.AppImage"
+    current.write_bytes(b"old version")
+    artifact = tmp_path / "new.AppImage"
+    artifact.write_bytes(b"new version")
+
+    real_replace = updater.os.replace
+    calls = {"count": 0}
+
+    def flaky_replace(source, target):
+        calls["count"] += 1
+        if calls["count"] == 2:
+            raise OSError("disk full")
+        return real_replace(source, target)
+
+    monkeypatch.setattr(updater.os, "replace", flaky_replace)
+
+    with pytest.raises(OSError):
+        updater.install_appimage(artifact, current)
+
+    assert current.read_bytes() == b"old version"
+
+
+def test_write_windows_update_script(tmp_path: Path) -> None:
+    import zipfile
+
+    from steam_game_farmer.updater import write_windows_update_script
+
+    install_dir = tmp_path / "Steam Game Farmer"
+    install_dir.mkdir()
+    (install_dir / "Steam Game Farmer.exe").write_bytes(b"old")
+
+    archive = tmp_path / "update.zip"
+    with zipfile.ZipFile(archive, "w") as archive_file:
+        archive_file.writestr("Steam Game Farmer/Steam Game Farmer.exe", b"new")
+        archive_file.writestr("Steam Game Farmer/_internal/data.txt", b"data")
+
+    script = write_windows_update_script(
+        archive, install_dir, "Steam Game Farmer.exe"
+    )
+
+    staging = tmp_path / "Steam Game Farmer.new"
+    assert (staging / "Steam Game Farmer.exe").read_bytes() == b"new"
+    content = script.read_text(encoding="utf-8")
+    assert str(staging) in content
+    assert str(install_dir) in content
+    assert "goto wait" in content

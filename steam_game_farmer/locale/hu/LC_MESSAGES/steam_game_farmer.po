@@ -391,6 +391,12 @@ msgstr "Cseréld le az AppImage-t a letöltött fájlra."
 msgid "Replace the program folder with the downloaded version."
 msgstr "Cseréld le a program mappáját a letöltött verzióra."
 
+msgid "Restart and update"
+msgstr "Újraindítás és frissítés"
+
+msgid "Restart the program now to install it?"
+msgstr "Újraindítod most a programot a telepítéshez?"
+
 msgid "Save a translation copy"
 msgstr "Fordítás másolatának mentése"
 
@@ -547,11 +553,17 @@ msgstr "Elérhető frissítés: {version}"
 msgid "Update downloaded"
 msgstr "Frissítés letöltve"
 
+msgid "Update downloaded to {path}. Close the program and install it."
+msgstr "A frissítés letöltve ide: {path}. Zárd be a programot, és telepítsd."
+
 msgid "Update it with pip or git pull."
 msgstr "Frissítsd pip-pel vagy git pull-lal."
 
 msgid "Update {version} downloaded to {path}. Close the program and install it."
 msgstr "A(z) {version} frissítés letöltve ide: {path}. Zárd be a programot, és telepítsd."
+
+msgid "Update {version} is ready."
+msgstr "A(z) {version} frissítés készen áll."
 
 msgid "Username"
 msgstr "Felhasználónév"
@@ -603,6 +615,9 @@ msgstr "figyelmeztetés: nem sikerült exportálni a fordítást: {message}"
 
 msgid "warning: could not install the translation: {message}"
 msgstr "figyelmeztetés: nem sikerült telepíteni a fordítást: {message}"
+
+msgid "warning: could not install the update: {message}"
+msgstr "figyelmeztetés: nem sikerült telepíteni a frissítést: {message}"
 
 msgid "warning: could not load the Steam profile ({message}), using the saved data."
 msgstr "figyelmeztetés: nem sikerült betölteni a Steam-profilt ({message}), a mentett adatokat használjuk."

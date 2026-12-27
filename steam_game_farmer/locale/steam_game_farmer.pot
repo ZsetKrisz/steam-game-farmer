@@ -388,6 +388,12 @@ msgstr ""
 msgid "Replace the program folder with the downloaded version."
 msgstr ""
 
+msgid "Restart and update"
+msgstr ""
+
+msgid "Restart the program now to install it?"
+msgstr ""
+
 msgid "Save a translation copy"
 msgstr ""
 
@@ -544,10 +550,16 @@ msgstr ""
 msgid "Update downloaded"
 msgstr ""
 
+msgid "Update downloaded to {path}. Close the program and install it."
+msgstr ""
+
 msgid "Update it with pip or git pull."
 msgstr ""
 
 msgid "Update {version} downloaded to {path}. Close the program and install it."
+msgstr ""
+
+msgid "Update {version} is ready."
 msgstr ""
 
 msgid "Username"
@@ -599,6 +611,9 @@ msgid "warning: could not export the translation: {message}"
 msgstr ""
 
 msgid "warning: could not install the translation: {message}"
+msgstr ""
+
+msgid "warning: could not install the update: {message}"
 msgstr ""
 
 msgid "warning: could not load the Steam profile ({message}), using the saved data."

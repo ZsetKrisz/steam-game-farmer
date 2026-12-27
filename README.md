@@ -271,9 +271,14 @@ python -m steam_game_farmer.release manifest \
     --file dist/steam_game_farmer-0.2.0-py3-none-any.whl
 ```
 
-Publish `latest.json` and `latest.json.sig` next to the release artifact, and
-paste the printed public key into `updater.PUBLIC_KEY`. Keep `update_key.pem`
-private and backed up - every released app trusts the matching public key.
+Publish `latest.json` and `latest.json.sig` next to the release artifact.
+Keep `update_key.pem` private and backed up - every released app trusts the
+matching public key.
+
+Install types are detected automatically: an **AppImage** replaces itself
+(rename + restart), a **Windows** build swaps its program folder through a
+small helper script, and **package-managed** or **source** installs are only
+notified (update those with your package manager, `pip` or `git pull`).
 
 ## How it works
 

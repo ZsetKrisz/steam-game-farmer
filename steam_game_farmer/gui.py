@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import logging
 import math
+import os
 import queue
 import sys
 import threading
@@ -84,9 +85,14 @@ from .tray import TrayIcon
 from .updater import (
     check_for_update,
     download_update,
+    install_appimage,
     install_hint,
     install_type,
+    launch_windows_helper,
+    restart_appimage,
+    self_install_supported,
     update_due,
+    write_windows_update_script,
 )
 
 MODES = ("multi", "single", "fast")
@@ -3224,11 +3230,58 @@ class IdleMasterWindow(Gtk.ApplicationWindow):
         GLib.idle_add(self._update_downloaded, path, info)
 
     def _update_downloaded(self, path, info) -> None:
+        kind = install_type()
+        if self_install_supported(kind, path):
+            dialog = Gtk.AlertDialog(
+                message=_("Update {version} is ready.").format(version=info.version),
+                detail=_("Restart the program now to install it?"),
+                buttons=[_("Later"), _("Restart and update")],
+                cancel_button=0,
+                default_button=1,
+            )
+            dialog.choose(
+                self,
+                None,
+                lambda alert, result: self._on_self_install(alert, result, path),
+            )
+            return
+
         message = _(
             "Update {version} downloaded to {path}. Close the program and install it."
         ).format(version=info.version, path=path)
         self._append_log(message)
         self._notify(_("Update downloaded"), message)
+
+    def _on_self_install(self, dialog, result, path) -> None:
+        try:
+            choice = dialog.choose_finish(result)
+        except GLib.Error:
+            return
+        if choice != 1:
+            return
+
+        kind = install_type()
+        try:
+            if kind == "appimage":
+                current = Path(os.environ["APPIMAGE"])
+                install_appimage(Path(path), current)
+                restart_appimage(current)
+            elif kind == "windows":
+                script = write_windows_update_script(
+                    Path(path),
+                    Path(sys.executable).parent,
+                    Path(sys.executable).name,
+                )
+                launch_windows_helper(script)
+                application = self.get_application()
+                if application is not None:
+                    application.quit()
+        except OSError as exc:
+            self._append_log(
+                _("warning: could not install the update: {message}").format(
+                    message=exc
+                )
+            )
 
     def _set_close_to_tray(self, value: bool) -> None:
         self._close_to_tray = value
