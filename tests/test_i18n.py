@@ -353,3 +353,21 @@ def test_parse_translation_index_reads_the_author() -> None:
     }
     entries = parse_translation_index(payload)
     assert entries[0].author == "Jemand"
+
+
+def test_translator_credit_from_catalog_header(monkeypatch, tmp_path) -> None:
+    from steam_game_farmer.i18n import translator_credit
+
+    monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path))
+    target = user_translation_file("zz", "po")
+    target.parent.mkdir(parents=True)
+    target.write_text(
+        'msgid ""\nmsgstr ""\n'
+        '"Language: zz\\n"\n'
+        '"Last-Translator: Someone <someone@example.com>\\n"\n\n'
+        'msgid "Stop"\nmsgstr "STOP"疗程\n'.replace("疗程", ""),
+        encoding="utf-8",
+    )
+
+    assert translator_credit("zz") == "Someone <someone@example.com>"
+    assert translator_credit("yy") == ""

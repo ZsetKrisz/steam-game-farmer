@@ -172,10 +172,34 @@ def user_translation_file(language: str, extension: str) -> Path:
 
 
 def language_from_header(header: str) -> str:
+    return normalize_language(header_value_from_text(header, "Language"))
+
+
+def header_value_from_text(header: str, field: str) -> str:
+    prefix = field.lower() + ":"
     for line in (header or "").splitlines():
-        if line.lower().startswith("language:"):
-            return normalize_language(line.split(":", 1)[1])
+        if line.lower().startswith(prefix):
+            return line.split(":", 1)[1].strip()
     return ""
+
+
+def catalog_header(language: str) -> str:
+    """The header of the .po file used for ``language`` (user file first)."""
+    for po_file in (
+        user_translation_file(language, "po"),
+        locale_file(language, "po"),
+    ):
+        try:
+            entries = parse_po(po_file.read_text(encoding="utf-8"))
+        except OSError:
+            continue
+        return entries.get("", "")
+    return ""
+
+
+def translator_credit(language: str) -> str:
+    """The translator named in the catalog header (Last-Translator)."""
+    return header_value_from_text(catalog_header(language), "Last-Translator")
 
 
 @dataclass
@@ -489,6 +513,8 @@ def create_po(language: str, pot_path: Path | None = None) -> Path:
         "MIME-Version: 1.0\n"
         "Content-Type: text/plain; charset=UTF-8\n"
         "Content-Transfer-Encoding: 8bit\n"
+        f"Last-Translator: \n"
+        f"Language-Team: {language}\n"
     )
     entries = {"": header}
     for msgid in template:

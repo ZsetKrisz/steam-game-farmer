@@ -91,6 +91,7 @@ from .i18n import (
     language_name,
     save_language,
     setup,
+    translator_credit,
     user_translation_file,
     user_translations_dir,
 )
@@ -2389,7 +2390,9 @@ class MainWindow(QMainWindow):
             lines.append(
                 _("Testers: {names}").format(names=", ".join(self.TESTER_CREDITS))
             )
-        translator = self.TRANSLATOR_CREDITS.get(current_language())
+        translator = self.TRANSLATOR_CREDITS.get(
+            current_language()
+        ) or translator_credit(current_language())
         if translator:
             lines.append(
                 _("Translation ({language}): {names}").format(

@@ -65,6 +65,7 @@ from .i18n import (
     locale_file,
     save_language,
     setup,
+    translator_credit,
     user_translation_file,
     user_translations_dir,
 )
@@ -1488,7 +1489,9 @@ class IdleMasterWindow(Gtk.ApplicationWindow):
             testers.add_css_class("dim-label")
             box.append(testers)
 
-        translator = self.TRANSLATOR_CREDITS.get(current_language())
+        translator = self.TRANSLATOR_CREDITS.get(
+            current_language()
+        ) or translator_credit(current_language())
         if translator:
             translation_credit = Gtk.Label(
                 label=_("Translation ({language}): {names}").format(
