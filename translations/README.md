@@ -1,36 +1,8 @@
-# Online translations
+# Translations
 
-Extra UI translations that users can download from inside the app
-(Settings -> Language -> More...). The bundled languages (English, Hungarian)
-do not belong here - only additional languages.
+Help translating Steam Game Farmer into your language:
 
-## Adding a translation
-
-1. Copy the template:
-
-   ```sh
-   cp steam_game_farmer/locale/steam_game_farmer.pot translations/<lang>.po
-   ```
-
-2. Translate the `msgstr` values and fill in the header, especially
-   `Last-Translator` - the app shows that name in the About window:
-
-   ```
-   "Language: de\n"
-   "Last-Translator: Somebody <somebody@example.com>\n"
-   ```
-
-3. Check it and regenerate the index (the `author` field comes from
-   `Last-Translator`, the language from the header):
-
-   ```sh
-   python -m steam_game_farmer.i18n status
-   python -m steam_game_farmer.release index \
-       --dir translations \
-       --base-url https://raw.githubusercontent.com/ZsetKrisz/steam-game-farmer/main/translations
-   ```
-
-4. Commit both `<lang>.po` and `index.json`.
-
-Users point the app at `index.json` with `translation_url` in their
-`config.toml`, and it offers the listed languages for download.
+1. Copy the template `steam_game_farmer/locale/steam_game_farmer.pot` to `<language>.po`.
+2. Translate the `msgstr` values and fill in your name in the header:
+   `"Last-Translator: Your Name <you@example.com>\n"` (it is shown in the About window).
+3. Send the finished file to **zsetkrisz@gmail.com**.
