@@ -389,3 +389,65 @@ def test_write_windows_update_script_rejects_zip_bombs(tmp_path: Path, monkeypat
     monkeypatch.setattr(updater, "MAX_UPDATE_SIZE", 1024)
     with pytest.raises(updater.UpdateError, match="too large"):
         updater.write_windows_update_script(archive, install_dir, "Steam Game Farmer.exe")
+
+
+def test_parse_manifest_with_multiple_artifacts() -> None:
+    payload, signature = signed_manifest(
+        {
+            "version": "0.9.3",
+            "artifacts": {
+                "appimage": {"url": "https://x/app.AppImage", "sha256": "a" * 64},
+                "windows": {"url": "https://x/win.zip", "sha256": "b" * 64},
+                "wheel": {"url": "https://x/pkg.whl", "sha256": "c" * 64},
+            },
+        }
+    )
+
+    info = parse_manifest(payload, signature, KEY_TEXT)
+
+    assert set(info.artifacts) == {"appimage", "windows", "wheel"}
+    assert info.for_install("appimage").url == "https://x/app.AppImage"
+    assert info.for_install("windows").url == "https://x/win.zip"
+    assert info.for_install("source").url == "https://x/pkg.whl"
+    # unknown type falls back to the first artifact
+    assert info.for_install("unknown").url == "https://x/app.AppImage"
+
+
+def test_parse_manifest_artifact_fallback() -> None:
+    payload, signature = signed_manifest(
+        {
+            "version": "1.0",
+            "artifacts": {"appimage": {"url": "https://x/app.AppImage", "sha256": "a" * 64}},
+        }
+    )
+    info = parse_manifest(payload, signature, KEY_TEXT)
+    assert info.for_install("windows").url == "https://x/app.AppImage"
+
+
+def test_download_update_picks_the_artifact_for_the_install(monkeypatch, tmp_path) -> None:
+    from steam_game_farmer import updater
+
+    content = b"windows build"
+    info = UpdateInfo(
+        version="1.0",
+        artifacts={
+            "appimage": updater.Artifact("https://x/app.AppImage", "a" * 64),
+            "windows": updater.Artifact(
+                "https://x/win.zip", hashlib.sha256(content).hexdigest()
+            ),
+        },
+    )
+
+    class Session:
+        def __init__(self) -> None:
+            self.urls = []
+
+        def get(self, url, stream=False, timeout=None):
+            self.urls.append(url)
+            return FakeResponse(content)
+
+    session = Session()
+    path = download_update(info, tmp_path, session=session, kind="windows")
+
+    assert session.urls == ["https://x/win.zip"]
+    assert path.read_bytes() == content

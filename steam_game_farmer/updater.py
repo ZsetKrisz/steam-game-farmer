@@ -19,7 +19,7 @@ import subprocess
 import sys
 import time
 import zipfile
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -47,11 +47,37 @@ class UpdateError(IdleMasterError):
 
 
 @dataclass
-class UpdateInfo:
-    version: str
+class Artifact:
+    """One downloadable file of a release."""
+
     url: str
     sha256: str
+
+
+@dataclass
+class UpdateInfo:
+    version: str
+    url: str = ""
+    sha256: str = ""
     notes: str = ""
+    artifacts: dict[str, Artifact] = field(default_factory=dict)
+
+    def for_install(self, kind: str) -> Artifact | None:
+        """The artifact that fits an install type (appimage/windows/...)."""
+        if self.artifacts:
+            preferred = {
+                "appimage": ("appimage",),
+                "windows": ("windows", "wheel"),
+                "package": ("wheel",),
+                "source": ("wheel",),
+            }.get(kind, ())
+            for name in preferred:
+                if name in self.artifacts:
+                    return self.artifacts[name]
+            return next(iter(self.artifacts.values()), None)
+        if self.url:
+            return Artifact(self.url, self.sha256)
+        return None
 
 
 def parse_version(value: str) -> tuple[int, ...]:
@@ -94,20 +120,49 @@ def verify_manifest(payload: bytes, signature_b64: str, key: str = "") -> dict:
     return data
 
 
-def parse_manifest(payload: bytes, signature: str, key: str = "") -> UpdateInfo:
-    data = verify_manifest(payload, signature, key)
-    version = str(data.get("version") or "")
-    url = str(data.get("url") or "")
-    sha256 = str(data.get("sha256") or "").lower()
-    if not version or not url or not sha256:
-        raise UpdateError("The update manifest is incomplete.")
+def _check_url(url: str) -> None:
     parsed = urlparse(url)
     local = parsed.hostname in ("127.0.0.1", "localhost", "::1")
     if parsed.scheme != "https" and not (parsed.scheme == "http" and local):
         raise UpdateError("The update URL must use https.")
-    return UpdateInfo(
-        version=version, url=url, sha256=sha256, notes=str(data.get("notes") or "")
-    )
+
+
+def parse_manifest(payload: bytes, signature: str, key: str = "") -> UpdateInfo:
+    data = verify_manifest(payload, signature, key)
+    version = str(data.get("version") or "")
+    notes = str(data.get("notes") or "")
+    if not version:
+        raise UpdateError("The update manifest is incomplete.")
+
+    artifacts: dict[str, Artifact] = {}
+    raw_artifacts = data.get("artifacts")
+    if isinstance(raw_artifacts, dict):
+        for name, item in raw_artifacts.items():
+            if not isinstance(item, dict):
+                continue
+            url = str(item.get("url") or "")
+            sha256 = str(item.get("sha256") or "").lower()
+            if not url or not sha256:
+                continue
+            _check_url(url)
+            artifacts[str(name)] = Artifact(url=url, sha256=sha256)
+
+    if artifacts:
+        first = next(iter(artifacts.values()))
+        return UpdateInfo(
+            version=version,
+            url=first.url,
+            sha256=first.sha256,
+            notes=notes,
+            artifacts=artifacts,
+        )
+
+    url = str(data.get("url") or "")
+    sha256 = str(data.get("sha256") or "").lower()
+    if not url or not sha256:
+        raise UpdateError("The update manifest is incomplete.")
+    _check_url(url)
+    return UpdateInfo(version=version, url=url, sha256=sha256, notes=notes)
 
 
 def fetch_manifest(
@@ -317,19 +372,24 @@ def download_update(
     info: UpdateInfo,
     destination_dir: Path,
     session: requests.Session | None = None,
+    kind: str | None = None,
 ) -> Path:
-    """Download the update into the given directory with a verified sha256."""
+    """Download the artifact for this install with a verified sha256."""
+    artifact = info.for_install(kind or install_type())
+    if artifact is None:
+        raise UpdateError("The update manifest has no artifact for this install.")
+
     session = session or requests.Session()
     destination_dir = Path(destination_dir)
     destination_dir.mkdir(parents=True, exist_ok=True)
 
-    name = urlparse(info.url).path.rsplit("/", 1)[-1] or f"steam-game-farmer-{info.version}"
+    name = urlparse(artifact.url).path.rsplit("/", 1)[-1] or f"steam-game-farmer-{info.version}"
     name = name.replace("/", "_").replace("\\", "_") or "update"
     target = destination_dir / name
 
     digest = hashlib.sha256()
     try:
-        with session.get(info.url, stream=True, timeout=60) as response:
+        with session.get(artifact.url, stream=True, timeout=60) as response:
             response.raise_for_status()
             with target.open("wb") as handle:
                 for chunk in response.iter_content(chunk_size=65536):
@@ -339,7 +399,7 @@ def download_update(
         target.unlink(missing_ok=True)
         raise UpdateError(f"The update could not be downloaded: {exc}") from exc
 
-    if digest.hexdigest() != info.sha256:
+    if digest.hexdigest() != artifact.sha256:
         target.unlink(missing_ok=True)
         raise UpdateError("The downloaded update does not match its checksum.")
     return target

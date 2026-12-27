@@ -48,19 +48,28 @@ def keygen(path: Path = KEY_FILE) -> int:
 
 def build_manifest(
     version: str,
-    url: str,
-    artifact: Path,
+    url: str = "",
+    artifact: Path | None = None,
     key_path: Path = KEY_FILE,
     output: Path = MANIFEST_FILE,
     notes: str = "",
+    artifacts: dict[str, tuple[Path, str]] | None = None,
 ) -> Path:
     key = load_private_key(key_path)
-    data = {
-        "version": version,
-        "url": url,
-        "sha256": hashlib.sha256(Path(artifact).read_bytes()).hexdigest(),
-        "notes": notes,
-    }
+    data = {"version": version, "notes": notes}
+    if artifacts:
+        data["artifacts"] = {
+            kind: {
+                "url": artifact_url,
+                "sha256": hashlib.sha256(Path(file_path).read_bytes()).hexdigest(),
+            }
+            for kind, (file_path, artifact_url) in artifacts.items()
+        }
+    else:
+        if artifact is None:
+            raise SystemExit("No artifact given")
+        data["url"] = url
+        data["sha256"] = hashlib.sha256(Path(artifact).read_bytes()).hexdigest()
     payload = json.dumps(data, indent=2).encode("utf-8")
     signature = eddsa.new(key, "rfc8032").sign(payload)
 
@@ -121,8 +130,18 @@ def main(argv: list[str] | None = None) -> int:
         "manifest", help="create and sign latest.json"
     )
     manifest_parser.add_argument("--version", required=True)
-    manifest_parser.add_argument("--url", required=True, help="https download URL")
-    manifest_parser.add_argument("--file", type=Path, required=True, help="release artifact")
+    manifest_parser.add_argument("--url", help="https download URL")
+    manifest_parser.add_argument("--file", type=Path, help="release artifact")
+    manifest_parser.add_argument(
+        "--artifact",
+        action="append",
+        default=[],
+        metavar="KIND=FILE=URL",
+        help=(
+            "one artifact of the release, repeatable "
+            "(e.g. appimage=dist/App.AppImage=https://.../App.AppImage)"
+        ),
+    )
     manifest_parser.add_argument("--key", type=Path, default=KEY_FILE)
     manifest_parser.add_argument("--output", type=Path, default=MANIFEST_FILE)
     manifest_parser.add_argument("--notes", default="")
@@ -145,14 +164,30 @@ def main(argv: list[str] | None = None) -> int:
         output = build_translation_index(args.dir, args.base_url, args.output)
         print(f"Wrote {output}")
         return 0
-    build_manifest(
-        args.version,
-        args.url,
-        args.file,
-        key_path=args.key,
-        output=args.output,
-        notes=args.notes,
-    )
+    if args.artifact:
+        artifacts = {}
+        for value in args.artifact:
+            kind, rest = value.split("=", 1)
+            file_name, artifact_url = rest.split("=", 1)
+            artifacts[kind] = (Path(file_name), artifact_url)
+        build_manifest(
+            args.version,
+            key_path=args.key,
+            output=args.output,
+            notes=args.notes,
+            artifacts=artifacts,
+        )
+    else:
+        if not args.url or not args.file:
+            parser.error("give --file and --url, or --artifact KIND=FILE=URL")
+        build_manifest(
+            args.version,
+            args.url,
+            args.file,
+            key_path=args.key,
+            output=args.output,
+            notes=args.notes,
+        )
     return 0
 
 
