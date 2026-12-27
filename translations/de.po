@@ -1,0 +1,792 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: steam-game-farmer\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Last-Translator: savant-test\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "![Game time boost](game-time-boost.png)"
+msgstr ""
+
+msgid "![The capsule view](capsules.png)"
+msgstr ""
+
+msgid "![The main window](main-window.png)"
+msgstr ""
+
+msgid "# Steam Game Farmer - Manual"
+msgstr ""
+
+msgid "## CLI quick reference"
+msgstr ""
+
+msgid "## Disclaimer"
+msgstr ""
+
+msgid "## Good to know"
+msgstr ""
+
+msgid "## Logging in"
+msgstr ""
+
+msgid "## Modes"
+msgstr ""
+
+msgid "## Settings (cogwheel)"
+msgstr ""
+
+msgid "## The main page"
+msgstr ""
+
+msgid "## The three frontends"
+msgstr ""
+
+msgid "## Troubleshooting"
+msgstr ""
+
+msgid "## Updates"
+msgstr ""
+
+msgid "- **Blacklist**: games that are never farmed. Right-click a capsule to remove\n  it. The blacklist is stored in `blacklist.txt` and shared by the CLI."
+msgstr ""
+
+msgid "- **GTK GUI** (`steam-game-farmer-gui`, Linux) - the full-featured desktop app.\n- **Qt GUI** (`steam-game-farmer-qt`, Windows and Linux) - the same workflow\n  with a native look on Windows.\n- **CLI** (`steam-game-farmer`) - for terminals and scripts."
+msgstr ""
+
+msgid "- **Game time boost**: pick any owned game (search by name or type an app id)\n  and idle it without badge checks - indefinitely or for a set number of\n  minutes. Up to 10 games at once; the chosen games appear as capsules above\n  the list. The start button becomes the stop button while boosting."
+msgstr ""
+
+msgid "- **HTTP 429 from steamcommunity.com**: Steam rate limits the profile page;\n  the program retries with backoff and falls back to saved profile data.\n- **Disconnects while you play**: Steam does not allow two clients to play at\n  once; the idler waits for your client to stop, then reconnects.\n- **Steam Guard keeps asking**: make sure the config folder is writable.\n- **Nothing to idle**: no card drops left on the account."
+msgstr ""
+
+msgid "- **Language** - English / Magyar, or \"More...\" to download more. The GTK\n  version switches immediately, the Qt version needs a restart.\n- **Options**\n  - Close to tray (keep running in the system tray when the window closes)\n  - Save login session (password logins only)\n  - Auto-start farming (starts right after your games load)\n  - Default farming mode\n  - Notifications (desktop notification when a session ends)\n  - Automatic updates + check interval (every start / daily / weekly)\n  - Check for updates now\n  - Available translations / install / export translation files\n  - Delete saved login, delete statistics, clear log\n- **Manual**, **Statistics**, **About**"
+msgstr ""
+
+msgid "- **List**: every game with card drops left. Untick a game to skip it, use the\n  filter entry to search, and the button at the bottom ticks or unticks\n  everything visible. The button on each row adds the game to the blacklist.\n- **Capsules**: the same games as cover art. Green border = being farmed now,\n  yellow = cards left but waiting, red = blacklisted (shown, never farmed).\n  In `single` mode, click a capsule to switch to that game; right-click for a\n  menu (farm now, blacklist, open the badge page)."
+msgstr ""
+
+msgid "- **Password tab**: enter your Steam username and password. Steam Guard codes\n  (email or mobile app) are asked when Steam requires them. The login uses\n  Steam's own authentication flow, so your password is never sent to the\n  game servers directly.\n- **Browser cookies tab**: copy `steamLoginSecure` and `sessionid` from your\n  browser (DevTools -> Application -> Cookies -> steamcommunity.com). Cookies\n  are login credentials - treat them like a password.\n- **Saved session**: only password logins are saved, in\n  `~/.config/steam-game-farmer/refresh_token` (Windows:\n  `%APPDATA%\\steam-game-farmer\\`). If a saved session exists the program logs\n  in automatically at startup. Use \"Delete saved login\" in the Options to\n  remove it."
+msgstr ""
+
+msgid "- AppImage: the program can replace itself and restart.\n- Windows build: a small helper swaps the program folder and restarts it.\n- Package-managed or source installs: you are only notified - update with\n  your package manager, `pip` or `git pull`."
+msgstr ""
+
+msgid "- While your Steam client is playing a game, idling pauses; it resumes about\n  20 seconds after the game is closed.\n- Closing the window while \"Close to tray\" is on hides it; the tray icon's\n  menu brings it back or quits.\n- Checked games, mode and window size are remembered between runs.\n- Card drops are limited per game; new cards may appear when you add games,\n  refund one, or receive booster packs.\n- Log file: `~/.config/steam-game-farmer/steam-game-farmer.log`.\n- Configuration: `~/.config/steam-game-farmer/config.toml`\n  (`steam-game-farmer --example-config` prints a sample)."
+msgstr ""
+
+msgid "- `multi`: idle all selected games at once (Steam allows 32 at most).\n- `single`: idle one game at a time.\n- `fast`: idle all at once for a while, then give each game a short solo\n  burst - that is when drops are handed out."
+msgstr ""
+
+msgid "- blue: ready / not started / finished\n- green: idling\n- yellow: reading badge pages\n- red: disconnected, reconnect failed, or your Steam client is playing a game"
+msgstr ""
+
+msgid "1 drop"
+msgstr "1 Karte"
+
+msgid "? drops"
+msgstr "? Karten"
+
+msgid "A game is running in another Steam session (app {app_id}); idling pauses."
+msgstr "Ein Spiel läuft in einer anderen Steam-Sitzung (App {app_id}); das Farmen pausiert."
+
+msgid "A game is running in another Steam session; idling pauses."
+msgstr "Ein Spiel läuft in einer anderen Steam-Sitzung; das Farmen pausiert."
+
+msgid "A game is running in another Steam session; waiting before reconnecting."
+msgstr "Ein Spiel läuft in einer anderen Steam-Sitzung; warte vor dem Wiederverbinden."
+
+msgid "A new version can be downloaded."
+msgstr "Eine neue Version kann heruntergeladen werden."
+
+msgid "AGPL-3.0-or-later - see the LICENSE file for the full text."
+msgstr "AGPL-3.0-or-later – der vollständige Text steht in der LICENSE-Datei."
+
+msgid "About"
+msgstr "Über"
+
+msgid "Add"
+msgstr "Hinzufügen"
+
+msgid "Add to blacklist"
+msgstr "Zur Sperrliste hinzufügen"
+
+msgid "Added app {app_id} to the blacklist."
+msgstr "App {app_id} zur Sperrliste hinzugefügt."
+
+msgid "All card drops collected - {dropped} card(s) this session in {duration}."
+msgstr "Alle Karten gesammelt – {dropped} Karte(n) in dieser Sitzung in {duration}."
+
+msgid "App {app_id}"
+msgstr "App {app_id}"
+
+msgid "Auto-start farming"
+msgstr "Farmen automatisch starten"
+
+msgid "Automatic updates"
+msgstr "Automatische Updates"
+
+msgid "Automating card drops may violate the Steam Subscriber Agreement - use at\nyour own risk. Not affiliated with Valve."
+msgstr ""
+
+msgid "Available translations"
+msgstr "Verfügbare Übersetzungen"
+
+msgid "Blacklist"
+msgstr "Sperrliste"
+
+msgid "Blacklisted - not farmed"
+msgstr "Gesperrt – wird nicht gefarmt"
+
+msgid "Blacklisted games are ignored everywhere. Click a game to remove it from the blacklist."
+msgstr "Gesperrte Spiele werden überall ignoriert. Klicke auf ein Spiel, um es von der Sperrliste zu entfernen."
+
+msgid "Blacklisted games are ignored everywhere. Right-click a game to remove it from the blacklist."
+msgstr "Gesperrte Spiele werden überall ignoriert. Rechtsklick auf ein Spiel, um es von der Sperrliste zu entfernen."
+
+msgid "Browser cookies"
+msgstr "Browser-Cookies"
+
+msgid "Built with"
+msgstr "Erstellt mit"
+
+msgid "Cancel"
+msgstr "Abbrechen"
+
+msgid "Cannot reconnect: no saved credentials. Log in again."
+msgstr "Keine Verbindung möglich: keine gespeicherten Zugangsdaten. Bitte erneut anmelden."
+
+msgid "Capsules"
+msgstr "Kapseln"
+
+msgid "Cards remaining: {cards}   Games remaining: {games}"
+msgstr "Karten übrig: {cards}   Spiele übrig: {games}"
+
+msgid "Cards remaining: {count}"
+msgstr "Karten übrig: {count}"
+
+msgid "Check for updates"
+msgstr "Nach Updates suchen"
+
+msgid "Check for updates now"
+msgstr "Jetzt nach Updates suchen"
+
+msgid "Check now"
+msgstr "Jetzt prüfen"
+
+msgid "Checked badges: {dropped} card(s) collected in this session, {games} game(s) / {cards} drop(s) left in the current batch."
+msgstr "Abzeichen geprüft: {dropped} Karte(n) in dieser Sitzung gesammelt, {games} Spiel(e) / {cards} Karte(n) im aktuellen Durchlauf übrig."
+
+msgid "Checking badge pages..."
+msgstr "Abzeichen-Seiten werden geprüft..."
+
+msgid "Checking for updates..."
+msgstr "Suche nach Updates..."
+
+msgid "Checking in 00:01..."
+msgstr "Prüfung in 00:01..."
+
+msgid "Choose a translation file"
+msgstr "Übersetzungsdatei wählen"
+
+msgid "Clear log"
+msgstr "Protokoll leeren"
+
+msgid "Click to idle this game (single mode)"
+msgstr "Klicken, um dieses Spiel zu farmen (Einzelmodus)"
+
+msgid "Close to tray"
+msgstr "In den Infobereich schließen"
+
+msgid "Code from email or mobile app"
+msgstr "Code aus E-Mail oder Steam-App"
+
+msgid "Confirm the login in the Steam mobile app if it asks."
+msgstr "Bestätige die Anmeldung in der Steam-App, falls sie danach fragt."
+
+msgid "Copyright (c) 2026 Krisztian Zs. <zsetkrisz@gmail.com> - AGPL-3.0-or-later,\nsee LICENSE."
+msgstr ""
+
+msgid "Could not connect to Steam: {result}"
+msgstr "Keine Verbindung zu Steam: {result}"
+
+msgid "Could not create a Steam web session."
+msgstr "Steam-Websitzung konnte nicht erstellt werden."
+
+msgid "Could not load games."
+msgstr "Spiele konnten nicht geladen werden."
+
+msgid "Daily"
+msgstr "Täglich"
+
+msgid "Default farming mode"
+msgstr "Standard-Farmmodus"
+
+msgid "Delete"
+msgstr "Löschen"
+
+msgid "Delete saved login"
+msgstr "Gespeicherte Anmeldung löschen"
+
+msgid "Delete statistics"
+msgstr "Statistik löschen"
+
+msgid "Delete the saved Steam login?"
+msgstr "Gespeicherte Steam-Anmeldung löschen?"
+
+msgid "Deleted the saved Steam login."
+msgstr "Gespeicherte Steam-Anmeldung gelöscht."
+
+msgid "Deleted the session statistics."
+msgstr "Sitzungsstatistik gelöscht."
+
+msgid "Desktop notifications when a session ends."
+msgstr "Desktop-Benachrichtigung am Ende einer Sitzung."
+
+msgid "Download"
+msgstr "Herunterladen"
+
+msgid "Download the new version now?"
+msgstr "Die neue Version jetzt herunterladen?"
+
+msgid "Downloading the translation for {language}..."
+msgstr "Übersetzung für {language} wird heruntergeladen..."
+
+msgid "Downloading update {version}..."
+msgstr "Update {version} wird heruntergeladen..."
+
+msgid "Every start"
+msgstr "Bei jedem Start"
+
+msgid "Everything below applies to both GUIs unless stated otherwise."
+msgstr ""
+
+msgid "Export translation..."
+msgstr "Übersetzung exportieren..."
+
+msgid "Farm now"
+msgstr "Jetzt farmen"
+
+msgid "Farming ends in {clock}"
+msgstr "Farmen endet in {clock}"
+
+msgid "Farming {count} game(s)..."
+msgstr "{count} Spiel(e) werden gefarmt..."
+
+msgid "Farming..."
+msgstr "Farmen läuft..."
+
+msgid "Farms Steam trading card drops on Linux."
+msgstr "Farmt Steam-Sammelkarten auf Linux."
+
+msgid "Farms Steam trading card drops on {platform}."
+msgstr "Farmt Steam-Sammelkarten auf {platform}."
+
+msgid "Filter games"
+msgstr "Spiele filtern"
+
+msgid "Found {games} game(s) with card drops left ({drops} cards total)."
+msgstr "{games} Spiel(e) mit ausstehenden Karten gefunden ({drops} Karten insgesamt)."
+
+msgid "Game time boost"
+msgstr "Spielzeit-Boost"
+
+msgid "Games remaining: {count}"
+msgstr "Spiele übrig: {count}"
+
+msgid "Idle indefinitely"
+msgstr "Unbegrenzt farmen"
+
+msgid "Idle now"
+msgstr "Jetzt farmen"
+
+msgid "Idling failed."
+msgstr "Farmen fehlgeschlagen."
+
+msgid "Idling finished."
+msgstr "Farmen abgeschlossen."
+
+msgid "Idling stopped by user."
+msgstr "Farmen vom Benutzer gestoppt."
+
+msgid "Idling stopped."
+msgstr "Farmen gestoppt."
+
+msgid "Idling..."
+msgstr "Farmen läuft..."
+
+msgid "In your browser: DevTools -> Application -> Cookies -> steamcommunity.com. Copy both steamLoginSecure and sessionid. Cookies are login credentials - treat them like a password."
+msgstr "Im Browser: Entwicklertools -> Anwendung -> Cookies -> steamcommunity.com. Kopiere steamLoginSecure und sessionid. Cookies sind Zugangsdaten – behandle sie wie ein Passwort."
+
+msgid "Install translation..."
+msgstr "Übersetzung installieren..."
+
+msgid "Installed the translation for {language}."
+msgstr "Übersetzung für {language} installiert."
+
+msgid "Installed the translation for {language}. Restart the program to apply it."
+msgstr "Übersetzung für {language} installiert. Starte das Programm neu, um sie anzuwenden."
+
+msgid "It was installed by a package manager - update it there."
+msgstr "Es wurde mit einem Paketmanager installiert – dort aktualisieren."
+
+msgid "Language"
+msgstr "Sprache"
+
+msgid "Language changed to {language}."
+msgstr "Sprache auf {language} geändert."
+
+msgid "Later"
+msgstr "Später"
+
+msgid "List"
+msgstr "Liste"
+
+msgid "Loading available translations..."
+msgstr "Verfügbare Übersetzungen werden geladen..."
+
+msgid "Log"
+msgstr "Protokoll"
+
+msgid "Log file: {path}"
+msgstr "Protokolldatei: {path}"
+
+msgid "Log in"
+msgstr "Anmelden"
+
+msgid "Log in with cookies"
+msgstr "Mit Cookies anmelden"
+
+msgid "Log out"
+msgstr "Abmelden"
+
+msgid "Logged in"
+msgstr "Angemeldet"
+
+msgid "Logged in to Steam."
+msgstr "Bei Steam angemeldet."
+
+msgid "Logged out of Steam."
+msgstr "Von Steam abgemeldet."
+
+msgid "Logging in as {username}..."
+msgstr "Anmeldung als {username}..."
+
+msgid "Logging in with browser cookies..."
+msgstr "Anmeldung mit Browser-Cookies..."
+
+msgid "Logging in with cookies..."
+msgstr "Anmeldung mit Cookies..."
+
+msgid "Logging in with the saved session token..."
+msgstr "Anmeldung mit gespeichertem Sitzungstoken..."
+
+msgid "Logging in..."
+msgstr "Anmeldung..."
+
+msgid "Login failed"
+msgstr "Anmeldung fehlgeschlagen"
+
+msgid "Lost the connection to Steam, reconnecting..."
+msgstr "Verbindung zu Steam verloren, verbinde neu..."
+
+msgid "Manual"
+msgstr "Handbuch"
+
+msgid "Mode"
+msgstr "Modus"
+
+msgid "More..."
+msgstr "Mehr..."
+
+msgid "Next check in {clock}"
+msgstr "Nächste Prüfung in {clock}"
+
+msgid "Next drop check in {duration}..."
+msgstr "Nächste Kartenprüfung in {duration}..."
+
+msgid "No cover"
+msgstr "Kein Cover"
+
+msgid "No finished sessions yet."
+msgstr "Noch keine abgeschlossenen Sitzungen."
+
+msgid "No translation index URL is configured (translation_url in config.toml)."
+msgstr "Keine Übersetzungsindex-URL konfiguriert (translation_url in config.toml)."
+
+msgid "No translations are available."
+msgstr "Keine Übersetzungen verfügbar."
+
+msgid "No update URL is configured (update_url in config.toml)."
+msgstr "Keine Update-URL konfiguriert (update_url in config.toml)."
+
+msgid "Not logged in"
+msgstr "Nicht angemeldet"
+
+msgid "Nothing to idle - all card drops collected."
+msgstr "Nichts zu farmen – alle Karten gesammelt."
+
+msgid "Nothing to idle."
+msgstr "Nichts zu farmen."
+
+msgid "Notifications"
+msgstr "Benachrichtigungen"
+
+msgid "Now idling ({count}): {names}"
+msgstr "Farmt jetzt ({count}): {names}"
+
+msgid "Open badge page"
+msgstr "Abzeichen-Seite öffnen"
+
+msgid "Options"
+msgstr "Einstellungen"
+
+msgid "Password"
+msgstr "Passwort"
+
+msgid "Paused - a game is running in your Steam client"
+msgstr "Pausiert – ein Spiel läuft im Steam-Client"
+
+msgid "Quit"
+msgstr "Beenden"
+
+msgid "Reading badge pages..."
+msgstr "Abzeichen-Seiten werden gelesen..."
+
+msgid "Ready."
+msgstr "Bereit."
+
+msgid "Reconnected to Steam."
+msgstr "Wieder mit Steam verbunden."
+
+msgid "Reload games"
+msgstr "Spiele neu laden"
+
+msgid "Remove from the blacklist"
+msgstr "Von der Sperrliste entfernen"
+
+msgid "Removed app {app_id} from the blacklist."
+msgstr "App {app_id} von der Sperrliste entfernt."
+
+msgid "Replace the AppImage with the downloaded file."
+msgstr "Ersetze das AppImage durch die heruntergeladene Datei."
+
+msgid "Replace the program folder with the downloaded version."
+msgstr "Ersetze den Programmordner durch die heruntergeladene Version."
+
+msgid "Restart and update"
+msgstr "Neu starten und aktualisieren"
+
+msgid "Restart the program now to install it?"
+msgstr "Programm jetzt neu starten, um es zu installieren?"
+
+msgid "Save a translation copy"
+msgstr "Übersetzungskopie speichern"
+
+msgid "Save login session"
+msgstr "Anmeldesitzung speichern"
+
+msgid "Saved a translation copy to {path}."
+msgstr "Übersetzungskopie gespeichert unter {path}."
+
+msgid "Search game name or enter an app id"
+msgstr "Spielname suchen oder App-ID eingeben"
+
+msgid "Session: {cards} card(s) collected in {duration}."
+msgstr "Sitzung: {cards} Karte(n) gesammelt in {duration}."
+
+msgid "Settings"
+msgstr "Einstellungen"
+
+msgid "Show browser cookies"
+msgstr "Browser-Cookies anzeigen"
+
+msgid "Show password"
+msgstr "Passwort anzeigen"
+
+msgid "Show window"
+msgstr "Fenster anzeigen"
+
+msgid "Special thanks"
+msgstr "Besonderer Dank"
+
+msgid "Start farming"
+msgstr "Farmen starten"
+
+msgid "Start idling"
+msgstr "Farmen starten"
+
+msgid "Start with **Start farming**. The mode selector (`multi`, `single`, `fast`)\nis in the title bar. The countdown shows the next drop check; **Check now**\nshortens it to one second."
+msgstr ""
+
+msgid "Starts idling right after your games load."
+msgstr "Startet das Farmen direkt nach dem Laden der Spiele."
+
+msgid "Statistics"
+msgstr "Statistik"
+
+msgid "Steam Game Farmer farms Steam trading card drops by reporting your games as\n\"being played\" to Steam. It never launches or downloads games, and it only\nneeds your Steam account - no Steam client has to be running."
+msgstr ""
+
+msgid "Steam Game Farmer is up to date."
+msgstr "Steam Game Farmer ist aktuell."
+
+msgid "Steam Game Farmer {version} ready."
+msgstr "Steam Game Farmer {version} bereit."
+
+msgid "Steam Guard code"
+msgstr "Steam-Guard-Code"
+
+msgid "Steam Guard code was rejected ({result})."
+msgstr "Steam-Guard-Code wurde abgelehnt ({result})."
+
+msgid "Steam Guard email code"
+msgstr "Steam-Guard-E-Mail-Code"
+
+msgid "Steam Guard entry cancelled."
+msgstr "Steam-Guard-Eingabe abgebrochen."
+
+msgid "Steam Guard mobile code"
+msgstr "Steam-Guard-App-Code"
+
+msgid "Steam did not return a login key. Wait a minute and try again."
+msgstr "Steam hat keinen Anmeldeschlüssel geliefert. Warte eine Minute und versuche es erneut."
+
+msgid "Steam keeps disconnecting this session. Stop the Steam client or wait a while, then start idling again."
+msgstr "Steam trennt diese Sitzung immer wieder. Beende den Steam-Client oder warte etwas, dann starte das Farmen erneut."
+
+msgid "Steam login failed: {result}{suffix}"
+msgstr "Steam-Anmeldung fehlgeschlagen: {result}{suffix}"
+
+msgid "Steam password"
+msgstr "Steam-Passwort"
+
+msgid "Steam refused the web login: {error}"
+msgstr "Steam hat die Web-Anmeldung abgelehnt: {error}"
+
+msgid "Steam rejected the username or password ({result})."
+msgstr "Steam hat Benutzername oder Passwort abgelehnt ({result})."
+
+msgid "Steam returned a malformed web login response."
+msgstr "Steam hat eine fehlerhafte Web-Anmeldeantwort geliefert."
+
+msgid "Steam user"
+msgstr "Steam-Benutzer"
+
+msgid "Steam username"
+msgstr "Steam-Benutzername"
+
+msgid "Stop"
+msgstr "Stopp"
+
+msgid "Stop after"
+msgstr "Stoppen nach"
+
+msgid "Stopping - close the window again when idling has stopped."
+msgstr "Wird gestoppt – schließe das Fenster erneut, wenn das Farmen beendet ist."
+
+msgid "Stopping..."
+msgstr "Wird gestoppt..."
+
+msgid "Submit"
+msgstr "Bestätigen"
+
+msgid "Switching to {name}..."
+msgstr "Wechsle zu {name}..."
+
+msgid "Testers: {names}"
+msgstr "Tester: {names}"
+
+msgid "The Steam login timed out. Try again."
+msgstr "Die Steam-Anmeldung ist abgelaufen. Versuche es erneut."
+
+msgid "The language changed to {language}. Restart the program to apply it."
+msgstr "Die Sprache wurde auf {language} geändert. Starte das Programm neu, um sie anzuwenden."
+
+msgid "The login session is only saved for password logins."
+msgstr "Die Anmeldesitzung wird nur bei Passwort-Anmeldungen gespeichert."
+
+msgid "The other Steam session stopped playing; resuming in {seconds} seconds."
+msgstr "Die andere Steam-Sitzung hat das Spielen beendet; Fortsetzung in {seconds} Sekunden."
+
+msgid "The saved session could not be used. Please log in."
+msgstr "Die gespeicherte Sitzung konnte nicht verwendet werden. Bitte melde dich an."
+
+msgid "The status light tells you what is happening:"
+msgstr ""
+
+msgid "The stored session token is removed. You will have to log in with your password or cookies next time."
+msgstr "Das gespeicherte Sitzungstoken wurde entfernt. Nächstes Mal musst du dich mit Passwort oder Cookies anmelden."
+
+msgid "Tick all"
+msgstr "Alle auswählen"
+
+msgid "Translation ({language}): {names}"
+msgstr "Übersetzung ({language}): {names}"
+
+msgid "Translation files (*.po *.mo)"
+msgstr "Übersetzungsdateien (*.po *.mo)"
+
+msgid "Translation files (*.po, *.mo)"
+msgstr "Übersetzungsdateien (*.po, *.mo)"
+
+msgid "Translation files are stored in {path} and loaded on startup."
+msgstr "Übersetzungsdateien liegen in {path} und werden beim Start geladen."
+
+msgid "Translations are downloaded from the project's index."
+msgstr "Übersetzungen werden vom Index des Projekts heruntergeladen."
+
+msgid "Untick all"
+msgstr "Auswahl aufheben"
+
+msgid "Up to {count} games"
+msgstr "Bis zu {count} Spiele"
+
+msgid "Update available: {version}"
+msgstr "Update verfügbar: {version}"
+
+msgid "Update downloaded"
+msgstr "Update heruntergeladen"
+
+msgid "Update downloaded to {path}. Close the program and install it."
+msgstr "Update heruntergeladen nach {path}. Schließe das Programm und installiere es."
+
+msgid "Update it with pip or git pull."
+msgstr "Aktualisiere es mit pip oder git pull."
+
+msgid "Update {version} downloaded to {path}. Close the program and install it."
+msgstr "Update {version} heruntergeladen nach {path}. Schließe das Programm und installiere es."
+
+msgid "Update {version} is ready."
+msgstr "Update {version} ist bereit."
+
+msgid "Updates are checked against a signed manifest and are only accepted when the\nsignature matches the project's release key; the downloaded file is verified\nagainst its checksum too. Install types are recognised:"
+msgstr ""
+
+msgid "Username"
+msgstr "Benutzername"
+
+msgid "Version {version}"
+msgstr "Version {version}"
+
+msgid "Waiting {seconds} seconds before reconnecting."
+msgstr "Warte {seconds} Sekunden vor dem Wiederverbinden."
+
+msgid "Weekly"
+msgstr "Wöchentlich"
+
+msgid "While running, the idler appears offline (\"invisible\") in chat\n(`invisible = false` in the config disables that)."
+msgstr ""
+
+msgid "Whitelist mode - press Ctrl+C to stop."
+msgstr "Whitelist-Modus – mit Strg+C beenden."
+
+msgid "Window hidden - Steam Game Farmer keeps running in the tray."
+msgstr "Fenster ausgeblendet – Steam Game Farmer läuft im Infobereich weiter."
+
+msgid "```sh\nsteam-game-farmer                     # farm all games with drops left\nsteam-game-farmer --mode single\nsteam-game-farmer --farm 440,570      # game time boost\nsteam-game-farmer --stats\nsteam-game-farmer --check-updates\nsteam-game-farmer --manual\n```"
+msgstr ""
+
+msgid "done"
+msgstr "fertig"
+
+msgid "error: {message}"
+msgstr "Fehler: {message}"
+
+msgid "minutes"
+msgstr "Minuten"
+
+msgid "sessionid value"
+msgstr "sessionid-Wert"
+
+msgid "steamLoginSecure value"
+msgstr "steamLoginSecure-Wert"
+
+msgid "warning: app {app_id} is not in your game list."
+msgstr "Warnung: App {app_id} ist nicht in deiner Spieleliste."
+
+msgid "warning: at most {count} games can be farmed at once."
+msgstr "Warnung: höchstens {count} Spiele gleichzeitig farmbar."
+
+msgid "warning: could not delete the statistics: {message}"
+msgstr "Warnung: Statistik konnte nicht gelöscht werden: {message}"
+
+msgid "warning: could not download the update: {message}"
+msgstr "Warnung: Update konnte nicht heruntergeladen werden: {message}"
+
+msgid "warning: could not export the translation: {message}"
+msgstr "Warnung: Übersetzung konnte nicht exportiert werden: {message}"
+
+msgid "warning: could not install the translation: {message}"
+msgstr "Warnung: Übersetzung konnte nicht installiert werden: {message}"
+
+msgid "warning: could not install the update: {message}"
+msgstr "Warnung: Update konnte nicht installiert werden: {message}"
+
+msgid "warning: could not load the Steam profile ({message}), using the saved data."
+msgstr "Warnung: Steam-Profil konnte nicht geladen werden ({message}), gespeicherte Daten werden verwendet."
+
+msgid "warning: could not load the Steam profile: {message}"
+msgstr "Warnung: Steam-Profil konnte nicht geladen werden: {message}"
+
+msgid "warning: could not load the avatar (HTTP {status})."
+msgstr "Warnung: Avatar konnte nicht geladen werden (HTTP {status})."
+
+msgid "warning: could not load the avatar: {message}"
+msgstr "Warnung: Avatar konnte nicht geladen werden: {message}"
+
+msgid "warning: could not load translations: {message}"
+msgstr "Warnung: Übersetzungen konnten nicht geladen werden: {message}"
+
+msgid "warning: could not load your full game list: {message}"
+msgstr "Warnung: vollständige Spieleliste konnte nicht geladen werden: {message}"
+
+msgid "warning: could not save the language: {message}"
+msgstr "Warnung: Sprache konnte nicht gespeichert werden: {message}"
+
+msgid "warning: could not save the session history: {message}"
+msgstr "Warnung: Sitzungsverlauf konnte nicht gespeichert werden: {message}"
+
+msgid "warning: could not save the state: {message}"
+msgstr "Warnung: Zustand konnte nicht gespeichert werden: {message}"
+
+msgid "warning: enter your Steam username first."
+msgstr "Warnung: Gib zuerst deinen Steam-Benutzernamen ein."
+
+msgid "warning: no avatar was found on the Steam profile."
+msgstr "Warnung: kein Avatar im Steam-Profil gefunden."
+
+msgid "warning: no games selected."
+msgstr "Warnung: keine Spiele ausgewählt."
+
+msgid "warning: no tray icon: {message}"
+msgstr "Warnung: kein Infobereich-Symbol: {message}"
+
+msgid "warning: stop idling before logging out."
+msgstr "Warnung: Beende das Farmen vor dem Abmelden."
+
+msgid "warning: the avatar could not be displayed."
+msgstr "Warnung: Der Avatar konnte nicht angezeigt werden."
+
+msgid "warning: update check failed: {message}"
+msgstr "Warnung: Update-Prüfung fehlgeschlagen: {message}"
+
+msgid "warning: {message}"
+msgstr "Warnung: {message}"
+
+msgid "{cards} card(s), {duration}, {rate} cards/h"
+msgstr "{cards} Karte(n), {duration}, {rate} Karten/h"
+
+msgid "{count} drops"
+msgstr "{count} Karten"
+
+msgid "{count} game(s) loaded."
+msgstr "{count} Spiel(e) geladen."
+
+msgid "{prompt} (the previous code was wrong)"
+msgstr "{prompt} (der vorherige Code war falsch)"
+
+msgid "{sessions} session(s), {cards} card(s), {duration} idled in total."
+msgstr "{sessions} Sitzung(en), {cards} Karte(n), insgesamt {duration} gefarmt."

@@ -234,7 +234,7 @@ def test_parse_translation_index() -> None:
 
     assert entries == [
         TranslationEntry("hu", "Magyar", "https://example.com/translations/hu.po", 2),
-        TranslationEntry("de", "de", "https://example.com/de.po", 0),
+        TranslationEntry("de", "Deutsch", "https://example.com/de.po", 0),
     ]
 
 
@@ -371,3 +371,14 @@ def test_translator_credit_from_catalog_header(monkeypatch, tmp_path) -> None:
 
     assert translator_credit("zz") == "Someone <someone@example.com>"
     assert translator_credit("yy") == ""
+
+
+def test_untranslated_entries_fall_back_to_english() -> None:
+    import gettext as gettext_module
+
+    source = 'msgid ""\nmsgstr ""\n\nmsgid "Log in"\nmsgstr "Anmelden"\n\nmsgid "Stop"\nmsgstr ""\n'
+    catalog = gettext_module.GNUTranslations(
+        __import__("io").BytesIO(compile_po(source))
+    )
+    assert catalog.gettext("Log in") == "Anmelden"
+    assert catalog.gettext("Stop") == "Stop"

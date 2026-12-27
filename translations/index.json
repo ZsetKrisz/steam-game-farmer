@@ -1,3 +1,11 @@
 {
-  "translations": []
+  "translations": [
+    {
+      "language": "de",
+      "name": "Deutsch",
+      "url": "https://raw.githubusercontent.com/ZsetKrisz/steam-game-farmer/main/translations/de.po",
+      "version": 1,
+      "author": "savant-test"
+    }
+  ]
 }

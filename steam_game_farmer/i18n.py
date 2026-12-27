@@ -35,7 +35,19 @@ LOCALE_DIR = Path(__file__).resolve().parent / "locale"
 
 _PLACEHOLDER_RE = re.compile(r"\{(\w+)\}")
 
-LANGUAGE_NAMES = {"en": "English", "hu": "Magyar"}
+LANGUAGE_NAMES = {
+    "en": "English",
+    "hu": "Magyar",
+    "de": "Deutsch",
+    "es": "Español",
+    "fr": "Français",
+    "it": "Italiano",
+    "pl": "Polski",
+    "pt": "Português",
+    "ru": "Русский",
+    "tr": "Türkçe",
+    "zh": "中文",
+}
 
 _translation: gettext.NullTranslations | None = None
 _language = "en"
@@ -384,7 +396,13 @@ def parse_po(text: str) -> dict[str, str]:
 
 def compile_po(text: str) -> bytes:
     """Compile .po source into the binary .mo format."""
-    entries = parse_po(text)
+    # Like msgfmt: untranslated entries are left out so gettext falls back
+    # to the original text instead of showing an empty string.
+    entries = {
+        msgid: msgstr
+        for msgid, msgstr in parse_po(text).items()
+        if not msgid or msgstr
+    }
     keys = sorted(entries)
     count = len(keys)
 
