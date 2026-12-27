@@ -40,6 +40,7 @@ include = ["steam_game_farmer*"]
 steam_game_farmer = [
     "locale/*/LC_MESSAGES/*.mo",
     "data/*.md",
+    "data/docs/*",
     "data/icons/hicolor/*/apps/*",
     "data/icons/tech/*",
     "data/applications/*.desktop",

@@ -34,6 +34,8 @@ Futás közben az idler „láthatatlan” (offline) állapotban jelenik meg a c
 
 ## A főoldal
 
+![A főablak](main-window.png)
+
 - **Lista**: minden játék, amelynél még van hátralévő kártya. A pipa
   levételével kihagyhatsz egy játékot, a szűrőmezőben kereshetsz, az alján lévő
   gomb pedig az összes látható játékot be- vagy kipipálja. A sorok gombja a
@@ -43,10 +45,16 @@ Futás közben az idler „láthatatlan” (offline) állapotban jelenik meg a c
   soha nem farmoljuk). `single` módban kattints egy kapszulára az adott játékra
   váltáshoz; jobb klikkre menü nyílik (farmolás most, tiltólista, kitűzőoldal
   megnyitása).
+
+![A kapszula nézet](capsules.png)
+
 - **Játékidő-növelés**: válassz bármelyik birtokolt játékot (névkeresés vagy
   app id beírása), és farmold kitűző-ellenőrzés nélkül – korlátlanul vagy
   megadott percig. Egyszerre legfeljebb 10 játékot; a kiválasztottak kapszulaként
   megjelennek a lista felett. Farmolás közben az indító gomb a leállító gomb lesz.
+
+![Játékidő-növelés](game-time-boost.png)
+
 - **Tiltólista**: soha nem farmolt játékok. Jobb klikkel egy kapszulán
   eltávolíthatod. A tiltólista a `blacklist.txt`-ben tárolódik, és a
   parancssori verzió is ugyanezt használja.

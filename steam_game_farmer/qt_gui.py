@@ -38,6 +38,7 @@ from PySide6.QtGui import (
     QPainter,
     QPen,
     QPixmap,
+    QTextImageFormat,
 )
 from PySide6.QtNetwork import QNetworkAccessManager, QNetworkReply, QNetworkRequest
 from PySide6.QtWidgets import (
@@ -94,7 +95,7 @@ from .i18n import (
     user_translations_dir,
 )
 from .logging_setup import log_file_path, setup_logging
-from .manual import load_manual
+from .manual import load_manual, manual_blocks
 from .models import Badge
 from .profile import Profile, fetch_owned_games, fetch_profile
 from .state import (
@@ -2237,7 +2238,17 @@ class MainWindow(QMainWindow):
         layout = QVBoxLayout(dialog)
         view = QTextEdit()
         view.setReadOnly(True)
-        view.setPlainText(load_manual(language=current_language()))
+        cursor = view.textCursor()
+        for block in manual_blocks(load_manual(language=current_language())):
+            if block[0] == "text":
+                cursor.insertText(block[1] + "\n")
+                continue
+            _kind, caption, image_path = block
+            image_format = QTextImageFormat()
+            image_format.setName(str(image_path))
+            image_format.setWidth(480)
+            cursor.insertImage(image_format)
+            cursor.insertText(f"\n{caption}\n")
         layout.addWidget(view)
         dialog.exec()
 

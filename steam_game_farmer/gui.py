@@ -69,7 +69,7 @@ from .i18n import (
     user_translations_dir,
 )
 from .logging_setup import log_file_path, setup_logging
-from .manual import load_manual
+from .manual import load_manual, manual_blocks
 from .models import Badge
 from .profile import Profile, fetch_owned_games, fetch_profile
 from .state import (
@@ -1400,7 +1400,21 @@ class IdleMasterWindow(Gtk.ApplicationWindow):
         view.set_margin_bottom(12)
         view.set_margin_start(12)
         view.set_margin_end(12)
-        view.get_buffer().set_text(load_manual(language=current_language()))
+        buffer = view.get_buffer()
+        for block in manual_blocks(load_manual(language=current_language())):
+            end = buffer.get_end_iter()
+            if block[0] == "text":
+                buffer.insert(end, block[1] + "\n")
+                continue
+            _kind, caption, image_path = block
+            try:
+                texture = Gdk.Texture.new_from_filename(str(image_path))
+            except GLib.Error:
+                buffer.insert(end, f"[{caption}]\n")
+                continue
+            buffer.insert(end, "\n")
+            buffer.insert_paintable(buffer.get_end_iter(), texture)
+            buffer.insert(buffer.get_end_iter(), f"\n{caption}\n")
 
         scroll = Gtk.ScrolledWindow()
         scroll.set_child(view)

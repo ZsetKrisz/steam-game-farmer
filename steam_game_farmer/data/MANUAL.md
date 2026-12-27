@@ -33,6 +33,8 @@ While running, the idler appears offline ("invisible") in chat
 
 ## The main page
 
+![The main window](main-window.png)
+
 - **List**: every game with card drops left. Untick a game to skip it, use the
   filter entry to search, and the button at the bottom ticks or unticks
   everything visible. The button on each row adds the game to the blacklist.
@@ -40,10 +42,16 @@ While running, the idler appears offline ("invisible") in chat
   yellow = cards left but waiting, red = blacklisted (shown, never farmed).
   In `single` mode, click a capsule to switch to that game; right-click for a
   menu (farm now, blacklist, open the badge page).
+
+![The capsule view](capsules.png)
+
 - **Game time boost**: pick any owned game (search by name or type an app id)
   and idle it without badge checks - indefinitely or for a set number of
   minutes. Up to 10 games at once; the chosen games appear as capsules above
   the list. The start button becomes the stop button while boosting.
+
+![Game time boost](game-time-boost.png)
+
 - **Blacklist**: games that are never farmed. Right-click a capsule to remove
   it. The blacklist is stored in `blacklist.txt` and shared by the CLI.
 
