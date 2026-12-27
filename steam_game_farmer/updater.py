@@ -32,7 +32,9 @@ MAX_MANIFEST_SIZE = 64 * 1024
 # Public key printed by `python -m steam_game_farmer.release keygen`
 # (OpenSSH format, e.g. "ssh-ed25519 AAAA...").
 # Leaving it empty disables the update check.
-PUBLIC_KEY = ""
+PUBLIC_KEY = (
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPjCRpUAdq4mAx2WZF/StHVMvFnUNxRqLKdnBkeQUhcp"
+)
 
 
 class UpdateError(IdleMasterError):

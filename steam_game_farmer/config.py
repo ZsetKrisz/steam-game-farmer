@@ -122,7 +122,9 @@ class Config:
     whitelist: list[int] = field(default_factory=list)
     idle_only_played: bool = False
     invisible: bool = True
-    update_url: str = ""
+    update_url: str = (
+        "https://raw.githubusercontent.com/ZsetKrisz/steam-game-farmer/main/latest.json"
+    )
     translation_url: str = ""
     sort: str = "default"
 
@@ -201,7 +203,7 @@ blacklist = [730, 440]       # never idle these app ids
 whitelist = []              # if set, only idle these app ids
 idle_only_played = false    # only idle games that have been played before
 invisible = true            # appear offline in chat while idling
-update_url = ""             # signed latest.json (comma-separated mirrors allowed)
+update_url = "https://raw.githubusercontent.com/ZsetKrisz/steam-game-farmer/main/latest.json"
 translation_url = ""        # index.json listing downloadable translations
 sort = "default"            # default | mostcards | leastcards
 """
