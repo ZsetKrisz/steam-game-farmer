@@ -1,23 +1,47 @@
 #!/usr/bin/env bash
 # Build a self-contained AppImage of Steam Game Farmer.
+#
+# Needs: appimagetool extracted at $WORK/squashfs-root (it bundles mksquashfs),
+# rsync, and GTK4/GI installed for the running Python.
 set -euo pipefail
 
 PROJECT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 WORK="${WORK:-/tmp/opencode/appimage}"
 APPDIR="$WORK/AppDir"
 APPIMAGETOOL="$WORK/squashfs-root/AppRun"
-PYVER="$(python3 -c 'import sys; print(f"{sys.version_info.major}.{sys.version_info.minor}")')"
-SYSTEM_STDLIB="/usr/lib/python$PYVER"
 OUT="$WORK/Steam_Game_Farmer-x86_64.AppImage"
 
-echo "==> project: $PROJECT (python $PYVER)"
+PYTHON_BIN="$(command -v python3)"
+PYVER="$("$PYTHON_BIN" -c 'import sys; print(f"{sys.version_info.major}.{sys.version_info.minor}")')"
+PYNAME="python$PYVER"
+SYSTEM_STDLIB="$("$PYTHON_BIN" -c 'import sysconfig; print(sysconfig.get_path("stdlib"))')"
+SITE_PACKAGES="$APPDIR/usr/lib/python$PYVER/site-packages"
+
+echo "==> project: $PROJECT (python $PYVER from $PYTHON_BIN)"
+
+find_lib() {
+    # find_lib <soname> -> first 64-bit path from the linker cache.
+    # (awk reads everything: exiting early would SIGPIPE ldconfig.)
+    ldconfig -p 2>/dev/null | awk -v name="$1" '$1 == name && /x86-64/ { found = $NF } END { if (found) print found }'
+}
+
+GTK_LIB="$(find_lib libgtk-4.so.1)"
+GIREPO_LIB="$(find_lib libgirepository-2.0.so.0)"
+if [ -z "$GIREPO_LIB" ]; then GIREPO_LIB="$(find_lib libgirepository-1.0.so.1)"; fi
+PIXBUF_LIB="$(find_lib libgdk_pixbuf-2.0.so.0)"
+[ -n "$GTK_LIB" ] || { echo "GTK4 is not installed" >&2; exit 1; }
+
+TYPELIB_DIR="$(pkg-config --variable=typelibdir gobject-introspection-1.0 2>/dev/null || true)"
+[ -n "$TYPELIB_DIR" ] || TYPELIB_DIR="$(dirname "$(find /usr/lib -name 'Gtk-4.0.typelib' 2>/dev/null | head -1)")"
+GTK_MODULE_DIR="$(pkg-config --variable=libdir gtk4 2>/dev/null || echo /usr/lib)/gtk-4.0"
+PIXBUF_MODULE_DIR="$(pkg-config --variable=gdk_pixbuf_moduledir gdk-pixbuf-2.0 2>/dev/null || echo "")"
+PIXBUF_CACHE="$(pkg-config --variable=gdk_pixbuf_cache_file gdk-pixbuf-2.0 2>/dev/null || echo "")"
 
 rm -rf "$APPDIR"
 mkdir -p "$APPDIR/usr/bin" "$APPDIR/usr/lib" "$APPDIR/usr/share"
 
 echo "==> python interpreter and standard library"
-cp /usr/bin/python3.14 "$APPDIR/usr/bin/python3.14"
-mkdir -p "$APPDIR/usr/lib/python$PYVER"
+cp "$PYTHON_BIN" "$APPDIR/usr/bin/$PYNAME"
 rsync -a \
     --exclude 'site-packages' --exclude 'dist-packages' \
     --exclude 'test' --exclude '__pycache__' \
@@ -26,31 +50,32 @@ rsync -a \
     "$SYSTEM_STDLIB/" "$APPDIR/usr/lib/python$PYVER/"
 
 echo "==> application and dependencies"
-"$PROJECT/.venv/bin/pip" install --quiet --no-compile \
-    --target "$APPDIR/usr/lib/python$PYVER/site-packages" "$PROJECT"
+"$PROJECT/.venv/bin/pip" install --quiet --no-compile --target "$SITE_PACKAGES" "$PROJECT"
 
 echo "==> PyGObject (system package)"
-cp -r /usr/lib/python$PYVER/site-packages/gi \
-    "$APPDIR/usr/lib/python$PYVER/site-packages/"
+if [ -d "$SYSTEM_STDLIB/site-packages/gi" ]; then
+    cp -r "$SYSTEM_STDLIB/site-packages/gi" "$SITE_PACKAGES/"
+elif [ -d "/usr/lib/python3/dist-packages/gi" ]; then
+    cp -r /usr/lib/python3/dist-packages/gi "$SITE_PACKAGES/"
+else
+    echo "warning: PyGObject (gi) not found - the GUI will not run from this AppImage" >&2
+fi
 
 echo "==> shared libraries"
-collect_libs() {
-    ldd "$1" 2>/dev/null | awk '/=> \//{print $3}' || true
-}
-
 LIBS=()
-for binary in "$APPDIR/usr/bin/python3.14" /usr/lib/libgtk-4.so.1 \
-    /usr/lib/libgirepository-2.0.so.0 /usr/lib/libgdk_pixbuf-2.0.so.0 \
-    "$APPDIR/usr/lib/python$PYVER/site-packages"/gi/_gi*.so \
-    "$APPDIR/usr/lib/python$PYVER/site-packages"/gevent/*.so; do
-    [ -e "$binary" ] || continue
-    while IFS= read -r lib; do LIBS+=("$lib"); done < <(collect_libs "$binary")
+collect() {
+    [ -e "$1" ] || return 0
+    while IFS= read -r lib; do LIBS+=("$lib"); done < <(ldd "$1" 2>/dev/null | awk '/=> \//{print $3}')
+}
+collect "$APPDIR/usr/bin/$PYNAME"
+collect "$GTK_LIB"
+collect "$GIREPO_LIB"
+collect "$PIXBUF_LIB"
+for binary in "$SITE_PACKAGES"/gi/_gi*.so "$SITE_PACKAGES"/gevent/*.so; do
+    collect "$binary"
 done
-
-# also everything GTK's own modules link against
-for module in /usr/lib/gtk-4.0/*/*.so /usr/lib/gdk-pixbuf-2.0/*/loaders/*.so; do
-    [ -e "$module" ] || continue
-    while IFS= read -r lib; do LIBS+=("$lib"); done < <(collect_libs "$module")
+for module in "$GTK_MODULE_DIR"/*/*.so "$PIXBUF_MODULE_DIR"/*.so; do
+    collect "$module"
 done
 
 # transitive closure
@@ -61,10 +86,10 @@ while [ ${#queue[@]} -gt 0 ]; do
     queue=("${queue[@]:1}")
     case "$seen" in *" $lib "*) continue ;; esac
     seen="$seen$lib "
-    while IFS= read -r dep; do queue+=("$dep"); done < <(collect_libs "$lib")
+    while IFS= read -r dep; do queue+=("$dep"); done < <(ldd "$lib" 2>/dev/null | awk '/=> \//{print $3}')
 done
 
-EXCLUDE='^(linux-vdso|ld-linux|libc\.|libm\.|libdl\.|libpthread\.|librt\.|libresolv\.|libutil\.|libgcc_s\.)'
+EXCLUDE='^(linux-vdso|ld-linux|libc\\.|libm\\.|libdl\\.|libpthread\\.|librt\\.|libresolv\\.|libutil\\.|libgcc_s\\.)'
 for lib in $seen; do
     name="$(basename "$lib")"
     if [[ "$name" =~ $EXCLUDE ]]; then continue; fi
@@ -72,17 +97,21 @@ for lib in $seen; do
 done
 
 echo "==> GI typelibs, schemas, icon theme"
-cp -r /usr/lib/girepository-1.0 "$APPDIR/usr/lib/"
+[ -d "$TYPELIB_DIR" ] && cp -r "$TYPELIB_DIR" "$APPDIR/usr/lib/girepository-1.0"
 mkdir -p "$APPDIR/usr/share/glib-2.0"
-cp -r /usr/share/glib-2.0/schemas "$APPDIR/usr/share/glib-2.0/"
+cp -r /usr/share/glib-2.0/schemas "$APPDIR/usr/share/glib-2.0/" 2>/dev/null || true
 mkdir -p "$APPDIR/usr/share/icons"
-cp -r /usr/share/icons/Adwaita "$APPDIR/usr/share/icons/"
-cp -r /usr/share/icons/hicolor "$APPDIR/usr/share/icons/"
+cp -r /usr/share/icons/Adwaita "$APPDIR/usr/share/icons/" 2>/dev/null || true
+cp -r /usr/share/icons/hicolor "$APPDIR/usr/share/icons/" 2>/dev/null || true
 
 echo "==> GTK modules and pixbuf loaders"
 mkdir -p "$APPDIR/usr/lib/gtk-4.0" "$APPDIR/usr/lib/gdk-pixbuf-2.0"
-cp -r /usr/lib/gtk-4.0/* "$APPDIR/usr/lib/gtk-4.0/" 2>/dev/null || true
-cp -r /usr/lib/gdk-pixbuf-2.0/* "$APPDIR/usr/lib/gdk-pixbuf-2.0/" 2>/dev/null || true
+cp -r "$GTK_MODULE_DIR"/* "$APPDIR/usr/lib/gtk-4.0/" 2>/dev/null || true
+if [ -n "$PIXBUF_MODULE_DIR" ]; then
+    mkdir -p "$APPDIR/usr/lib/gdk-pixbuf-2.0/$(basename "$(dirname "$PIXBUF_MODULE_DIR")")/$(basename "$PIXBUF_MODULE_DIR")"
+    cp -r "$PIXBUF_MODULE_DIR"/* "$APPDIR/usr/lib/gdk-pixbuf-2.0/$(basename "$(dirname "$PIXBUF_MODULE_DIR")")/$(basename "$PIXBUF_MODULE_DIR")/" 2>/dev/null || true
+    [ -n "$PIXBUF_CACHE" ] && cp "$PIXBUF_CACHE" "$APPDIR/usr/lib/gdk-pixbuf-2.0/$(basename "$(dirname "$PIXBUF_MODULE_DIR")")/loaders.cache" 2>/dev/null || true
+fi
 
 echo "==> application icon, desktop file and AppRun"
 install -D -m 755 "$PROJECT/steam_game_farmer/data/icons/hicolor/512x512/apps/steam-game-farmer.png" \
@@ -99,20 +128,20 @@ Terminal=false
 Categories=Game;Utility;
 DESKTOP
 
-cat > "$APPDIR/AppRun" <<'APPRUN'
+cat > "$APPDIR/AppRun" <<APPRUN
 #!/bin/sh
-HERE="$(dirname "$(readlink -f "$0")")"
-export PYTHONHOME="$HERE/usr"
-export PYTHONPATH="$HERE/usr/lib/python3.14:$HERE/usr/lib/python3.14/site-packages"
-export LD_LIBRARY_PATH="$HERE/usr/lib:${LD_LIBRARY_PATH:-}"
-export XDG_DATA_DIRS="$HERE/usr/share:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
-export GI_TYPELIB_PATH="$HERE/usr/lib/girepository-1.0:${GI_TYPELIB_PATH:-}"
-export GSETTINGS_SCHEMA_DIR="$HERE/usr/share/glib-2.0/schemas"
-if [ "$1" = "--cli" ]; then
+HERE="\$(dirname "\$(readlink -f "\$0")")"
+export PYTHONHOME="\$HERE/usr"
+export PYTHONPATH="\$HERE/usr/lib/python$PYVER:\$HERE/usr/lib/python$PYVER/site-packages"
+export LD_LIBRARY_PATH="\$HERE/usr/lib:\${LD_LIBRARY_PATH:-}"
+export XDG_DATA_DIRS="\$HERE/usr/share:\${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
+export GI_TYPELIB_PATH="\$HERE/usr/lib/girepository-1.0:\${GI_TYPELIB_PATH:-}"
+export GSETTINGS_SCHEMA_DIR="\$HERE/usr/share/glib-2.0/schemas"
+if [ "\$1" = "--cli" ]; then
     shift
-    exec "$HERE/usr/bin/python3.14" -m steam_game_farmer.cli "$@"
+    exec "\$HERE/usr/bin/$PYNAME" -m steam_game_farmer.cli "\$@"
 fi
-exec "$HERE/usr/bin/python3.14" -m steam_game_farmer.gui "$@"
+exec "\$HERE/usr/bin/$PYNAME" -m steam_game_farmer.gui "\$@"
 APPRUN
 chmod +x "$APPDIR/AppRun"
 
