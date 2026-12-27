@@ -46,3 +46,34 @@ def test_keygen_refuses_to_overwrite(tmp_path: Path) -> None:
         assert "Refusing" in str(exc)
     else:
         raise AssertionError("keygen should refuse to overwrite a key")
+
+
+def test_build_translation_index(tmp_path: Path) -> None:
+    import json
+
+    from steam_game_farmer.release import build_translation_index
+
+    translations = tmp_path / "translations"
+    translations.mkdir()
+    (translations / "hu.po").write_text(
+        'msgid ""\nmsgstr ""\n'
+        '"Language: hu\\n"\n'
+        '"Last-Translator: Someone <someone@example.com>\\n"\n\n'
+        'msgid "Stop"\nmsgstr "Leállítás"\n',
+        encoding="utf-8",
+    )
+    (translations / "de.po").write_text(
+        'msgid ""\nmsgstr ""\n"Language: de\\n"\n\n'
+        'msgid "Stop"\nmsgstr "Stopp"\n',
+        encoding="utf-8",
+    )
+
+    output = build_translation_index(
+        translations, "https://example.com/translations", tmp_path / "index.json"
+    )
+
+    payload = json.loads(output.read_text(encoding="utf-8"))
+    entries = {entry["language"]: entry for entry in payload["translations"]}
+    assert entries["hu"]["author"] == "Someone <someone@example.com>"
+    assert entries["hu"]["url"] == "https://example.com/translations/hu.po"
+    assert "author" not in entries["de"]

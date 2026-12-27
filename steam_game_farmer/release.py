@@ -21,6 +21,8 @@ from pathlib import Path
 from Cryptodome.PublicKey import ECC
 from Cryptodome.Signature import eddsa
 
+from .i18n import language_name
+
 KEY_FILE = Path("update_key.pem")
 MANIFEST_FILE = Path("latest.json")
 
@@ -70,6 +72,41 @@ def build_manifest(
     return Path(output)
 
 
+def build_translation_index(
+    directory: Path, base_url: str, output: Path
+) -> Path:
+    """Write an index.json from the .po files in a directory.
+
+    The author and language name come from each file's header
+    (Last-Translator / Language), so the download list shows them.
+    """
+    from .i18n import header_value_from_text, parse_po
+
+    entries = []
+    for po_file in sorted(Path(directory).glob("*.po")):
+        try:
+            header = parse_po(po_file.read_text(encoding="utf-8")).get("", "")
+        except OSError:
+            continue
+        language = header_value_from_text(header, "Language") or po_file.stem
+        entry = {
+            "language": language,
+            "name": language_name(language),
+            "url": f"{base_url.rstrip('/')}/{po_file.name}",
+            "version": 1,
+        }
+        author = header_value_from_text(header, "Last-Translator")
+        if author:
+            entry["author"] = author
+        entries.append(entry)
+
+    payload = {"translations": entries}
+    Path(output).write_text(
+        json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+    return Path(output)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="python -m steam_game_farmer.release",
@@ -90,9 +127,24 @@ def main(argv: list[str] | None = None) -> int:
     manifest_parser.add_argument("--output", type=Path, default=MANIFEST_FILE)
     manifest_parser.add_argument("--notes", default="")
 
+    index_parser = subparsers.add_parser(
+        "index", help="build translations/index.json from .po files"
+    )
+    index_parser.add_argument(
+        "--dir", type=Path, required=True, help="folder with <lang>.po files"
+    )
+    index_parser.add_argument(
+        "--base-url", required=True, help="where the .po files will be served"
+    )
+    index_parser.add_argument("--output", type=Path, default=Path("index.json"))
+
     args = parser.parse_args(argv)
     if args.command == "keygen":
         return keygen(args.key)
+    if args.command == "index":
+        output = build_translation_index(args.dir, args.base_url, args.output)
+        print(f"Wrote {output}")
+        return 0
     build_manifest(
         args.version,
         args.url,

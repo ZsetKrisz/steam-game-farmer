@@ -184,7 +184,7 @@ def header_value_from_text(header: str, field: str) -> str:
 
 
 def catalog_header(language: str) -> str:
-    """The header of the .po file used for ``language`` (user file first)."""
+    """The header of the catalog used for ``language`` (user file first)."""
     for po_file in (
         user_translation_file(language, "po"),
         locale_file(language, "po"),
@@ -194,6 +194,18 @@ def catalog_header(language: str) -> str:
         except OSError:
             continue
         return entries.get("", "")
+
+    # A downloaded file may only contain the compiled catalog.
+    for mo_file in (
+        user_translation_file(language, "mo"),
+        locale_file(language, "mo"),
+    ):
+        try:
+            with mo_file.open("rb") as handle:
+                info = getattr(gettext.GNUTranslations(handle), "_info", {})
+        except (OSError, ValueError):
+            continue
+        return "".join(f"{key}: {value}\n" for key, value in info.items())
     return ""
 
 
