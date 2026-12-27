@@ -108,6 +108,7 @@ from .state import (
 from .steam_client import SteamBackend
 from .updater import (
     check_for_update,
+    cleanup_appimage_backup,
     download_update,
     install_appimage,
     install_hint,
@@ -2599,6 +2600,8 @@ def main(argv: list[str] | None = None) -> int:
         except (AttributeError, OSError):
             pass
     window = MainWindow(config)
+    if install_type() == "appimage" and os.environ.get("APPIMAGE"):
+        cleanup_appimage_backup(Path(os.environ["APPIMAGE"]))
     window._setup_tray()
     window.show()
     return app.exec()

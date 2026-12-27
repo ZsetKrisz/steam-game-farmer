@@ -84,6 +84,7 @@ from .steam_client import LOGIN_TOKEN_FILE, SteamBackend
 from .tray import TrayIcon
 from .updater import (
     check_for_update,
+    cleanup_appimage_backup,
     download_update,
     install_appimage,
     install_hint,
@@ -443,6 +444,8 @@ class IdleMasterWindow(Gtk.ApplicationWindow):
             self.mode_dropdown.set_selected(MODES.index(saved_mode))
         self._update_buttons()
         self._set_activity("idle")
+        if install_type() == "appimage" and os.environ.get("APPIMAGE"):
+            cleanup_appimage_backup(Path(os.environ["APPIMAGE"]))
         self.connect("close-request", self._on_close_request)
         GLib.idle_add(self._try_saved_login)
         GLib.idle_add(self._maybe_check_updates)

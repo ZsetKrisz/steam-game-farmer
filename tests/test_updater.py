@@ -319,3 +319,39 @@ def test_write_windows_update_script(tmp_path: Path) -> None:
     assert str(staging) in content
     assert str(install_dir) in content
     assert "goto wait" in content
+
+
+def test_cleanup_appimage_backup(tmp_path: Path) -> None:
+    from steam_game_farmer.updater import cleanup_appimage_backup
+
+    current = tmp_path / "Steam_Game_Farmer.AppImage"
+    current.write_bytes(b"new")
+    backup = tmp_path / "Steam_Game_Farmer.AppImage.old"
+    backup.write_bytes(b"old")
+
+    cleanup_appimage_backup(current)
+
+    assert current.exists()
+    assert not backup.exists()
+    # no backup: must not raise
+    cleanup_appimage_backup(current)
+
+
+def test_windows_update_script_cleans_up(tmp_path: Path) -> None:
+    import zipfile
+
+    from steam_game_farmer.updater import write_windows_update_script
+
+    install_dir = tmp_path / "Steam Game Farmer"
+    install_dir.mkdir()
+    (install_dir / "Steam Game Farmer.exe").write_bytes(b"old")
+
+    archive = tmp_path / "update.zip"
+    with zipfile.ZipFile(archive, "w") as archive_file:
+        archive_file.writestr("Steam Game Farmer/Steam Game Farmer.exe", b"new")
+
+    script = write_windows_update_script(archive, install_dir, "Steam Game Farmer.exe")
+
+    content = script.read_text(encoding="utf-8")
+    assert "del" in content and "%~f0" in content  # the helper removes itself
+    assert not archive.exists()  # the archive is deleted after extraction

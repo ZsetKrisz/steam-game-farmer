@@ -193,6 +193,14 @@ def restart_appimage(path: Path) -> None:
     os.execv(str(path), [str(path), *sys.argv[1:]])
 
 
+def cleanup_appimage_backup(current: Path) -> None:
+    """Remove the previous AppImage left behind by install_appimage()."""
+    try:
+        Path(str(current) + ".old").unlink()
+    except OSError:
+        pass
+
+
 def write_windows_update_script(
     archive: Path, install_dir: Path, exe_name: str
 ) -> Path:
@@ -228,9 +236,13 @@ def write_windows_update_script(
         "  goto wait\n"
         ")\n"
         f'move "{staging}" "{install_dir}" >NUL\n'
-        f'start "" "{install_dir / exe_name}"\n',
+        f'start "" "{install_dir / exe_name}"\n'
+        # remove this helper script (the trick works while it is running)
+        "(goto) 2>nul & del \"%~f0\"\n",
         encoding="utf-8",
     )
+    # The archive has been extracted into the staging directory already.
+    Path(archive).unlink(missing_ok=True)
     return script
 
 
