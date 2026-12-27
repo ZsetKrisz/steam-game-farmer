@@ -67,6 +67,9 @@ def build_manifest(
         }
         # Older app versions only understand the single top-level artifact,
         # so keep those fields pointing at the first one.
+        # TODO(0.9.3): remove the legacy fields once every distributed build
+        # (AppImage and Windows) has been updated - both are released
+        # together from now on, so one more release is enough.
         _first_kind, (first_file, first_url) = next(iter(artifacts.items()))
         data["url"] = first_url
         data["sha256"] = hashlib.sha256(Path(first_file).read_bytes()).hexdigest()
