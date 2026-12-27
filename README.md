@@ -2,9 +2,9 @@
 
 <p align="center"><img src="docs/icon.png" alt="Steam Game Farmer icon" width="96"></p>
 
-Steam Game Farmer farms Steam trading card drops on Linux (and any OS with
-Python): it finds the Steam games that still have trading card drops and keeps
-them "running" until the drops are collected.
+Steam Game Farmer farms Steam trading card drops on Linux and Windows (and
+any OS with Python): it finds the Steam games that still have trading card
+drops and keeps them "running" until the drops are collected.
 
 It is pure Python and talks to Steam directly with
 [ValvePython/steam](https://github.com/ValvePython/steam) - the Steam client
@@ -32,14 +32,17 @@ by current Steam servers.
   20 seconds after it stops
 - Automatically stops idling a game when its drops are gone
 - Blacklist, whitelist, sort order, playtime filter and max-games limit
-- Appears offline (invisible) in chat while idling by default
+- Doesn't spam your friends with "Now playing" notifications
 - Tray icon, desktop notifications, session statistics and remembered UI
   state
 - Steam Guard (email / mobile) prompt, sentry file and password-less logins
   with a saved Steam session token, or login with browser cookies
 - TOML config file plus command line overrides
-- English and Hungarian UI out of the box, switchable at runtime from the
-  settings menu (gettext, easy to extend)
+- Three frontends: GTK4 (Linux), Qt (Windows and Linux) and a CLI
+- English and Hungarian UI out of the box, more languages downloadable from
+  the online index; switchable from the settings menu (gettext)
+- Signed update checking with self-install for the AppImage and the Windows
+  build
 - Re-checks more often when only one drop is left
 - Cleanly clears "games played" on Ctrl+C
 
@@ -71,7 +74,7 @@ pytest
 ### Command line
 
 ```sh
-steam_game_farmer --username your_steam_account
+steam-game-farmer --username your_steam_account
 ```
 
 You will be asked for your password and, if needed, a Steam Guard code.
@@ -83,32 +86,32 @@ Nothing else is stored - the password is never written to disk.
 Useful options:
 
 ```sh
-steam_game_farmer --dry-run                 # log in, list what would be idled, exit
-steam_game_farmer --mode single             # one game at a time
-steam_game_farmer --mode multi              # all games at once (default)
-steam_game_farmer --mode fast               # simultaneous + solo bursts
-steam_game_farmer --max-games 10
-steam_game_farmer --blacklist 730,440
-steam_game_farmer --whitelist 400,620        # only idle these app ids
-steam_game_farmer --sort mostcards
-steam_game_farmer --check-interval 10m
-steam_game_farmer --no-invisible            # keep your normal chat status
-steam_game_farmer --farm 440,570             # game time boost, no badge checks
-steam_game_farmer --farm 440 --minutes 30   # ... for 30 minutes
-steam_game_farmer --stats                  # show past sessions
-steam_game_farmer --check-updates          # compare with update_url
-steam_game_farmer --manual                 # print the manual
-steam_game_farmer --no-save-login          # do not store the session token
-steam_game_farmer --example-config          # print a sample config.toml
-steam_game_farmer --help
+steam-game-farmer --dry-run                 # log in, list what would be idled, exit
+steam-game-farmer --mode single             # one game at a time
+steam-game-farmer --mode multi              # all games at once (default)
+steam-game-farmer --mode fast               # simultaneous + solo bursts
+steam-game-farmer --max-games 10
+steam-game-farmer --blacklist 730,440
+steam-game-farmer --whitelist 400,620        # only idle these app ids
+steam-game-farmer --sort mostcards
+steam-game-farmer --check-interval 10m
+steam-game-farmer --no-invisible            # keep your normal chat status
+steam-game-farmer --farm 440,570             # game time boost, no badge checks
+steam-game-farmer --farm 440 --minutes 30   # ... for 30 minutes
+steam-game-farmer --stats                  # show past sessions
+steam-game-farmer --check-updates          # compare with update_url
+steam-game-farmer --manual                 # print the manual
+steam-game-farmer --no-save-login          # do not store the session token
+steam-game-farmer --example-config          # print a sample config.toml
+steam-game-farmer --help
 ```
 
 The password can also be supplied without a prompt:
 
 ```sh
-echo "$STEAM_PASSWORD" | steam_game_farmer --username me --password-stdin
+echo "$STEAM_PASSWORD" | steam-game-farmer --username me --password-stdin
 # or
-STEAM_PASSWORD=... steam_game_farmer --username me
+STEAM_PASSWORD=... steam-game-farmer --username me
 ```
 
 ### Logging in with browser cookies
@@ -119,7 +122,7 @@ to Application/Storage -> Cookies -> `https://steamcommunity.com` and copy
 `steamLoginSecure` and `sessionid`:
 
 ```sh
-printf '%s\n' 'sessionid=...; steamLoginSecure=...' | steam_game_farmer --cookies-stdin
+printf '%s\n' 'sessionid=...; steamLoginSecure=...' | steam-game-farmer --cookies-stdin
 ```
 
 The cookies are exchanged for a short-lived Steam web logon token
@@ -171,8 +174,8 @@ pip install ".[qt]"
 steam-game-farmer-qt
 ```
 
-The GTK GUI below is the full-featured Linux one; the Qt GUI covers the same
-core workflow (login, list, game time boost, blacklist, options, tray).
+The GTK GUI is the full-featured Linux one; the Qt GUI covers the same core
+workflow (login, list, capsules, game time boost, blacklist, options, tray).
 
 ### GTK GUI notes
 
@@ -207,6 +210,8 @@ blacklist = [730, 440]       # never idle these app ids
 whitelist = []              # if set, only idle these app ids
 idle_only_played = false    # only idle games that have been played before
 invisible = true            # appear offline in chat while idling
+update_url = ""             # signed latest.json (comma-separated mirrors allowed)
+translation_url = ""        # index.json listing downloadable translations
 sort = "default"            # default | mostcards | leastcards
 ```
 
@@ -269,10 +274,6 @@ python -m steam_game_farmer.i18n add de    # create a new language catalog
 python -m steam_game_farmer.i18n manual --language hu   # render the manual
 ```
 
-The manual is translated through the same catalog: its English paragraphs
-(`data/MANUAL.md`) are extracted like any other string, and the `manual`
-command assembles the translated document from the `.po` file.
-
 `sync` merges newly added strings into every catalog without touching existing
 translations (obsolete entries are kept so nothing is lost). No external
 gettext tools are needed - `steam_game_farmer/i18n.py` contains a small `.po` to `.mo`
@@ -290,8 +291,8 @@ release key:
 ```sh
 python -m steam_game_farmer.release keygen      # once: creates update_key.pem
 python -m steam_game_farmer.release manifest \
-    --version 0.2.0 --url https://example.com/steam_game_farmer-0.2.0.whl \
-    --file dist/steam_game_farmer-0.2.0-py3-none-any.whl
+    --version 0.9.3 --file dist/Steam_Game_Farmer-0.9.3-x86_64.AppImage \
+    --url https://github.com/ZsetKrisz/steam-game-farmer/releases/download/v0.9.3/Steam_Game_Farmer-0.9.3-x86_64.AppImage
 ```
 
 Publish `latest.json` and `latest.json.sig` next to the release artifact.
@@ -324,7 +325,7 @@ notified (update those with your package manager, `pip` or `git pull`).
 - **Steam Guard every time** - make sure
   `~/.config/steam-game-farmer/` is writable; the sentry file lives there.
 - **No games found** - the account has no card drops left, or the badge pages
-  were blocked. Try `steam_game_farmer --dry-run`.
+  were blocked. Try `steam-game-farmer --dry-run`.
 - **`ImportError` / protobuf errors** - the bundled Steam protobuf files need
   protobuf's pure-Python mode; the program sets
   `PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python` automatically. Make sure
