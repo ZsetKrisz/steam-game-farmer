@@ -1,4 +1,6 @@
-# Steam Game Farmer <img src="docs/icon.png" alt="Steam Game Farmer icon" width="96">
+<h1 align="center">Steam Game Farmer</h1>
+
+<p align="center"><img src="docs/icon.png" alt="Steam Game Farmer icon" width="96"></p>
 
 Steam Game Farmer farms Steam trading card drops on Linux (and any OS with
 Python): it finds the Steam games that still have trading card drops and keeps
@@ -238,6 +240,25 @@ offered languages and downloads them with one click. The index format is:
 
 Relative `url`/`file` values are resolved against the index URL; entries must
 be HTTPS (or a local test server) and valid language codes.
+
+**Contributing a translation**: published translations live in the
+[`translations/`](translations/) folder - copy
+`steam_game_farmer/locale/steam_game_farmer.pot` to `<language>.po`, translate
+the `msgstr` values and fill in your name in the header
+(`Last-Translator: Your Name <you@example.com>` - it is shown in the About
+window and in the download list). Send the finished file to
+**zsetkrisz@gmail.com** and it will be added after review.
+
+Some extra details:
+
+- The **manual** is translated through the same catalog: its English text
+  lives in `steam_game_farmer/data/MANUAL.md`, and the `manual` command above
+  renders the translated document - so a translator covers the UI and the
+  manual with one file.
+- Untranslated entries simply fall back to English (they are left out of the
+  compiled catalog), so a partial translation is fine.
+- The translator named in `Last-Translator` is credited in the About window,
+  per language.
 
 All user-facing strings are wrapped in `_()`. The helper commands are:
 
