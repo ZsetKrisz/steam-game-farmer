@@ -4,6 +4,7 @@
 import base64
 import hashlib
 import json
+import sys
 from pathlib import Path
 
 import pytest
@@ -266,7 +267,9 @@ def test_install_appimage_swaps_files(tmp_path: Path) -> None:
 
     assert current.read_bytes() == b"new version"
     assert backup.read_bytes() == b"old version"
-    assert current.stat().st_mode & 0o111  # executable
+    if sys.platform != "win32":
+        # Windows has no executable bit (chmod only toggles read-only there).
+        assert current.stat().st_mode & 0o111
     assert not artifact.exists()
 
 
