@@ -1,16 +1,14 @@
 {
-  "version": "0.9.2",
-  "notes": "First public release",
+  "version": "0.9.3",
+  "notes": "0.9.3",
   "artifacts": {
     "appimage": {
-      "url": "https://github.com/ZsetKrisz/steam-game-farmer/releases/download/v0.9.2/Steam_Game_Farmer-0.9.2-x86_64.AppImage",
-      "sha256": "d145b4d17cdcbc7bf9cbbabdc60a428e5f153ba23a1c1e36161098cb883fa95c"
+      "url": "https://github.com/ZsetKrisz/steam-game-farmer/releases/download/v0.9.3/Steam_Game_Farmer-0.9.3-x86_64.AppImage",
+      "sha256": "338f186a852cbe1c418b72d35d9300eba173cc5934fcfff0277d4266565b9348"
     },
     "windows": {
-      "url": "https://github.com/ZsetKrisz/steam-game-farmer/releases/download/v0.9.2/SteamGameFarmer-0.9.2-win64.zip",
-      "sha256": "04a3c0acd9df80315f72160cb4ab5854afd7eeb684e6731820762728fe047a2f"
+      "url": "https://github.com/ZsetKrisz/steam-game-farmer/releases/download/v0.9.3/SteamGameFarmer-0.9.3-win64.zip",
+      "sha256": "a4afeddffe69a4468bd4acef5a6b621883c7fc833e9cd91218e05a78c766bf6a"
     }
-  },
-  "url": "https://github.com/ZsetKrisz/steam-game-farmer/releases/download/v0.9.2/Steam_Game_Farmer-0.9.2-x86_64.AppImage",
-  "sha256": "d145b4d17cdcbc7bf9cbbabdc60a428e5f153ba23a1c1e36161098cb883fa95c"
+  }
 }
