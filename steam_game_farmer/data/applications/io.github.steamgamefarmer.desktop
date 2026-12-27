@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Steam Game Farmer
+GenericName=Steam Card Farmer
+Comment=Farm Steam trading card drops
+Exec=steam-game-farmer-gui
+Icon=steam-game-farmer
+Terminal=false
+Categories=Game;Utility;

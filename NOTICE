@@ -1,0 +1,17 @@
+Steam Game Farmer
+Copyright (c) 2026 Krisztian Zs. <zsetkrisz@gmail.com>
+
+This project is licensed under the GNU Affero General Public License,
+version 3 or later (AGPL-3.0-or-later). The full license text is in LICENSE.
+
+You are free to use, study, share and modify it. If you distribute it, or run
+a modified version as a network service, you must publish your source under
+the same license and keep this copyright notice.
+
+The name "Steam Game Farmer" and its icon identify this project. Forks and
+modified distributions must use a different name and icon.
+
+Third-party components keep their own licenses:
+ - ValvePython/steam (MIT)
+ - wsproto (MIT)
+ - GTK / PyGObject (LGPL-2.1-or-later)

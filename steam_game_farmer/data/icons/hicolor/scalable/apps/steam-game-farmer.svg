@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a475e"/>
+      <stop offset="1" stop-color="#171a21"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffd54f" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#ffd54f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9be564"/>
+      <stop offset="1" stop-color="#3f9a3c"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="512" height="512" rx="104" fill="url(#bg)"/>
+  <circle cx="256" cy="180" r="150" fill="url(#glow)"/>
+
+  <g transform="rotate(-8 256 320)" filter="url(#shadow)">
+    <rect x="150" y="212" width="212" height="286" rx="26" fill="#f4f7fa" stroke="#c6d4df" stroke-width="6"/>
+    <rect x="174" y="238" width="164" height="104" rx="14" fill="#1b2838"/>
+    <circle cx="256" cy="290" r="32" fill="none" stroke="#66c0f4" stroke-width="10"/>
+    <path d="M234 290 h44 M256 268 v44" stroke="#66c0f4" stroke-width="10" stroke-linecap="round"/>
+    <rect x="174" y="366" width="116" height="14" rx="7" fill="#a3b6c2"/>
+    <rect x="174" y="396" width="164" height="14" rx="7" fill="#c6d4df"/>
+    <rect x="174" y="426" width="86" height="14" rx="7" fill="#c6d4df"/>
+  </g>
+
+  <g>
+    <path d="M258 222 C 258 190, 254 168, 248 148" stroke="#4caf50" stroke-width="15" stroke-linecap="round" fill="none"/>
+    <path d="M248 156 C 214 158, 188 138, 182 104 C 216 98, 242 118, 248 156 Z" fill="url(#leaf)"/>
+    <path d="M252 146 C 282 150, 308 132, 316 100 C 284 92, 258 108, 252 146 Z" fill="#4caf50"/>
+  </g>
+</svg>

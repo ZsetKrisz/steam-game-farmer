@@ -1,0 +1,204 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (c) 2026 Krisztian Zs. <zsetkrisz@gmail.com>
+
+import base64
+import hashlib
+import json
+from pathlib import Path
+
+import pytest
+from Cryptodome.PublicKey import ECC
+from Cryptodome.Signature import eddsa
+
+from steam_game_farmer.updater import (
+    UpdateError,
+    UpdateInfo,
+    download_update,
+    is_newer,
+    parse_manifest,
+    parse_version,
+    update_due,
+)
+
+KEY = ECC.generate(curve="Ed25519")
+KEY_TEXT = KEY.public_key().export_key(format="OpenSSH")
+
+
+def signed_manifest(data: dict, key=KEY) -> tuple[bytes, str]:
+    payload = json.dumps(data).encode()
+    signature = eddsa.new(key, "rfc8032").sign(payload)
+    return payload, base64.b64encode(signature).decode()
+
+
+def test_parse_version() -> None:
+    assert parse_version("0.2.1") == (0, 2, 1)
+    assert parse_version("v1.10") == (1, 10)
+    assert parse_version("2") == (2,)
+    assert parse_version("") == (0,)
+
+
+def test_is_newer() -> None:
+    assert is_newer("0.2.0", "0.1.0")
+    assert is_newer("1.0.0", "0.9.9")
+    assert not is_newer("0.1.0", "0.1.0")
+    assert not is_newer("0.1.0", "0.2.0")
+
+
+def test_update_due() -> None:
+    assert update_due(0, 0)
+    assert update_due(1000, 100, now=1100)
+    assert not update_due(1000, 100, now=1050)
+
+
+def test_parse_manifest_roundtrip() -> None:
+    payload, signature = signed_manifest(
+        {
+            "version": "0.2.0",
+            "url": "https://example.com/steam_game_farmer-0.2.0.whl",
+            "sha256": "a" * 64,
+            "notes": "Fixes",
+        }
+    )
+
+    info = parse_manifest(payload, signature, KEY_TEXT)
+
+    assert info.version == "0.2.0"
+    assert info.notes == "Fixes"
+
+
+def test_parse_manifest_rejects_wrong_key() -> None:
+    payload, signature = signed_manifest(
+        {"version": "0.2.0", "url": "https://x/y", "sha256": "a" * 64}
+    )
+    other = ECC.generate(curve="Ed25519").public_key().export_key(format="OpenSSH")
+
+    with pytest.raises(UpdateError, match="signature"):
+        parse_manifest(payload, signature, other)
+
+
+def test_parse_manifest_rejects_tampering() -> None:
+    payload, signature = signed_manifest(
+        {"version": "0.2.0", "url": "https://x/y", "sha256": "a" * 64}
+    )
+    tampered = payload.replace(b"0.2.0", b"0.3.0")
+
+    with pytest.raises(UpdateError, match="signature"):
+        parse_manifest(tampered, signature, KEY_TEXT)
+
+
+@pytest.mark.parametrize(
+    "data",
+    [
+        {"version": "0.2.0"},
+        {"version": "0.2.0", "url": "http://insecure/y", "sha256": "a" * 64},
+        {"version": "", "url": "https://x/y", "sha256": "a" * 64},
+    ],
+)
+def test_parse_manifest_rejects_invalid(data) -> None:
+    payload, signature = signed_manifest(data)
+    with pytest.raises(UpdateError):
+        parse_manifest(payload, signature, KEY_TEXT)
+
+
+def test_parse_manifest_requires_key() -> None:
+    payload, signature = signed_manifest({"version": "1"})
+    with pytest.raises(UpdateError, match="signing key"):
+        parse_manifest(payload, signature, " ")
+
+
+class FakeResponse:
+    def __init__(self, content: bytes) -> None:
+        self.content = content
+
+    def raise_for_status(self) -> None:
+        pass
+
+    def iter_content(self, chunk_size: int):
+        for index in range(0, len(self.content), chunk_size):
+            yield self.content[index : index + chunk_size]
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *args):
+        return False
+
+
+class FakeSession:
+    def __init__(self, content: bytes) -> None:
+        self.content = content
+
+    def get(self, url, stream=False, timeout=None):
+        return FakeResponse(self.content)
+
+
+def test_check_for_update_uses_mirrors(monkeypatch) -> None:
+    from steam_game_farmer import updater
+
+    available = {
+        "https://mirror.example/latest.json": UpdateInfo("0.2.0", "https://x/a.whl", "a" * 64),
+        "https://primary.example/latest.json": UpdateInfo("0.3.0", "https://x/b.whl", "b" * 64),
+    }
+
+    def fake_fetch(url, key=""):
+        if url not in available:
+            raise UpdateError(f"down: {url}")
+        return available[url]
+
+    monkeypatch.setattr(updater, "fetch_manifest", fake_fetch)
+
+    info = updater.check_for_update(
+        "https://down.example/latest.json,https://mirror.example/latest.json,https://primary.example/latest.json",
+        current_version="0.1.0",
+    )
+
+    assert info.version == "0.3.0"
+
+
+def test_check_for_update_all_mirrors_fail(monkeypatch) -> None:
+    from steam_game_farmer import updater
+
+    def fake_fetch(url, key=""):
+        raise UpdateError("down")
+
+    monkeypatch.setattr(updater, "fetch_manifest", fake_fetch)
+
+    with pytest.raises(UpdateError, match="down"):
+        updater.check_for_update("https://a.example/latest.json,https://b.example/latest.json")
+
+
+def test_check_for_update_returns_none_when_current(monkeypatch) -> None:
+    from steam_game_farmer import updater
+
+    monkeypatch.setattr(
+        updater,
+        "fetch_manifest",
+        lambda url, key="": UpdateInfo("0.1.0", "https://x/a.whl", "a" * 64),
+    )
+
+    assert updater.check_for_update("https://a.example/latest.json", "0.1.0") is None
+
+
+def test_download_update_verifies_checksum(tmp_path: Path) -> None:
+    content = b"release artifact"
+    info = UpdateInfo(
+        version="0.2.0",
+        url="https://example.com/files/steam_game_farmer-0.2.0.whl",
+        sha256=hashlib.sha256(content).hexdigest(),
+    )
+
+    path = download_update(info, tmp_path / "updates", session=FakeSession(content))
+
+    assert path == tmp_path / "updates" / "steam_game_farmer-0.2.0.whl"
+    assert path.read_bytes() == content
+
+
+def test_download_update_rejects_bad_checksum(tmp_path: Path) -> None:
+    info = UpdateInfo(
+        version="0.2.0", url="https://example.com/file.whl", sha256="0" * 64
+    )
+
+    with pytest.raises(UpdateError, match="checksum"):
+        download_update(info, tmp_path / "updates", session=FakeSession(b"evil"))
+
+    assert not (tmp_path / "updates" / "file.whl").exists()

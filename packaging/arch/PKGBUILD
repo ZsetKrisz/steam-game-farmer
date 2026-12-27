@@ -1,0 +1,59 @@
+# Maintainer: Krisztian Zs. <zsetkrisz@gmail.com>
+#
+# Arch/AUR package for Steam Game Farmer.
+#
+# The source URL points at a GitHub release tag. To build from a local
+# checkout instead:
+#   makepkg with source=("$pkgname::git+file:///path/to/steam-game-farmer")
+#
+# Build with: makepkg -si   (then: makepkg --printsrcinfo > .SRCINFO)
+
+pkgname=steam-game-farmer
+pkgver=0.9
+pkgrel=1
+pkgdesc="Farms Steam trading card drops (CLI, GTK4 and Qt frontends)"
+arch=('any')
+url="https://github.com/ZsetKrisz/steam-game-farmer"
+license=('AGPL-3.0-or-later')
+depends=(
+  python
+  python-requests
+  python-beautifulsoup4
+  python-gevent
+  python-protobuf
+  python-wsproto
+  python-vdf
+  python-six
+  python-cachetools
+  python-steam        # available in some repos, otherwise AUR
+  python-pycryptodomex  # AUR
+  python-eventemitter   # AUR
+)
+makedepends=(python-build python-installer python-wheel python-setuptools)
+optdepends=(
+  'python-pyside6: Qt frontend (steam-game-farmer-qt)'
+  'python-gobject: GTK frontend (steam-game-farmer-gui)'
+  'gtk4: GTK frontend (steam-game-farmer-gui)'
+)
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+build() {
+  cd "$srcdir/$pkgname-$pkgver"
+  python -m build --wheel --no-isolation
+}
+
+package() {
+  cd "$srcdir/$pkgname-$pkgver"
+  python -m installer --destdir="$pkgdir" dist/*.whl
+
+  install -Dm644 steam_game_farmer/data/applications/io.github.steamgamefarmer.desktop \
+    "$pkgdir/usr/share/applications/steam-game-farmer.desktop"
+
+  install -Dm644 steam_game_farmer/data/icons/hicolor/scalable/apps/steam-game-farmer.svg \
+    "$pkgdir/usr/share/icons/hicolor/scalable/apps/steam-game-farmer.svg"
+  for size in 32 48 512; do
+    install -Dm644 "steam_game_farmer/data/icons/hicolor/${size}x${size}/apps/steam-game-farmer.png" \
+      "$pkgdir/usr/share/icons/hicolor/${size}x${size}/apps/steam-game-farmer.png"
+  done
+}

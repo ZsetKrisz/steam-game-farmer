@@ -1,0 +1,659 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: steam-game-farmer 0.1.0\n"
+"Language: hu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "1 drop"
+msgstr "1 kártya"
+
+msgid "? drops"
+msgstr "? kártya"
+
+msgid "A game is running in another Steam session (app {app_id}); idling pauses."
+msgstr "Játék fut egy másik Steam-munkamenetben (app {app_id}); a farmolás szünetel."
+
+msgid "A game is running in another Steam session; idling pauses."
+msgstr "Játék fut egy másik Steam-munkamenetben; a farmolás szünetel."
+
+msgid "A game is running in another Steam session; waiting before reconnecting."
+msgstr "Játék fut egy másik Steam-munkamenetben; újracsatlakozás előtt várakozás."
+
+msgid "A new version can be downloaded."
+msgstr "Letölthető egy új verzió."
+
+msgid "AGPL-3.0-or-later - see the LICENSE file for the full text."
+msgstr "AGPL-3.0-or-later – a teljes szöveget lásd a LICENSE fájlban."
+
+msgid "About"
+msgstr "Névjegy"
+
+msgid "Add"
+msgstr "Hozzáadás"
+
+msgid "Add to blacklist"
+msgstr "Hozzáadás a tiltólistához"
+
+msgid "Added app {app_id} to the blacklist."
+msgstr "A(z) {app_id} alkalmazás felkerült a tiltólistára."
+
+msgid "All card drops collected - {dropped} card(s) this session in {duration}."
+msgstr "Minden kártya begyűjtve – {dropped} kártya ebben a munkamenetben, {duration} alatt."
+
+msgid "App {app_id}"
+msgstr "{app_id}. alkalmazás"
+
+msgid "Auto-start farming"
+msgstr "Farmolás automatikus indítása"
+
+msgid "Automatic updates"
+msgstr "Automatikus frissítések"
+
+msgid "Available translations"
+msgstr "Elérhető fordítások"
+
+msgid "Blacklist"
+msgstr "Tiltólista"
+
+msgid "Blacklisted - not farmed"
+msgstr "Tiltólistán – nem farmoljuk"
+
+msgid "Blacklisted games are ignored everywhere. Click a game to remove it from the blacklist."
+msgstr "A tiltólistán lévő játékokat mindenhol figyelmen kívül hagyjuk. Kattints egy játékra a tiltólistáról való eltávolításához."
+
+msgid "Blacklisted games are ignored everywhere. Right-click a game to remove it from the blacklist."
+msgstr "A tiltólistán lévő játékokat mindenhol figyelmen kívül hagyjuk. Jobb klikkel távolíthatsz el egy játékot a tiltólistáról."
+
+msgid "Browser cookies"
+msgstr "Böngészősütik"
+
+msgid "Built with"
+msgstr "Ezekkel készült"
+
+msgid "Cancel"
+msgstr "Mégse"
+
+msgid "Cannot reconnect: no saved credentials. Log in again."
+msgstr "Nem lehet újracsatlakozni: nincsenek elmentett hitelesítő adatok. Jelentkezz be újra."
+
+msgid "Capsules"
+msgstr "Kapszulák"
+
+msgid "Cards remaining: {cards}   Games remaining: {games}"
+msgstr "Hátralévő kártya: {cards}   Hátralévő játék: {games}"
+
+msgid "Cards remaining: {count}"
+msgstr "Hátralévő kártya: {count}"
+
+msgid "Check for updates"
+msgstr "Frissítések keresése"
+
+msgid "Check for updates now"
+msgstr "Frissítés keresése most"
+
+msgid "Check now"
+msgstr "Ellenőrzés most"
+
+msgid "Checked badges: {dropped} card(s) collected in this session, {games} game(s) / {cards} drop(s) left in the current batch."
+msgstr "Kitűzők ellenőrizve: {dropped} kártya begyűjtve ebben a munkamenetben, {games} játék / {cards} kártya maradt az aktuális körben."
+
+msgid "Checking badge pages..."
+msgstr "Kitűzőoldalak ellenőrzése..."
+
+msgid "Checking for updates..."
+msgstr "Frissítések keresése..."
+
+msgid "Checking in 00:01..."
+msgstr "Ellenőrzés 00:01 múlva..."
+
+msgid "Choose a language:"
+msgstr "Válassz nyelvet:"
+
+msgid "Choose a translation file"
+msgstr "Válassz fordításfájlt"
+
+msgid "Clear log"
+msgstr "Napló törlése"
+
+msgid "Click to idle this game (single mode)"
+msgstr "Kattints a játék farmolásához (egy játék módban)"
+
+msgid "Close to tray"
+msgstr "Bezáráskor a tálcára"
+
+msgid "Code from email or mobile app"
+msgstr "Kód e-mailből vagy a mobilalkalmazásból"
+
+msgid "Confirm the login in the Steam mobile app if it asks."
+msgstr "Ha a Steam mobilalkalmazás kéri, erősítsd meg ott a bejelentkezést."
+
+msgid "Could not connect to Steam: {result}"
+msgstr "Nem sikerült csatlakozni a Steamhez: {result}"
+
+msgid "Could not create a Steam web session."
+msgstr "Nem sikerült Steam webes munkamenetet létrehozni."
+
+msgid "Could not load games."
+msgstr "Nem sikerült betölteni a játékokat."
+
+msgid "Daily"
+msgstr "Naponta"
+
+msgid "Default farming mode"
+msgstr "Alapértelmezett farmolási mód"
+
+msgid "Delete"
+msgstr "Törlés"
+
+msgid "Delete saved login"
+msgstr "Mentett bejelentkezés törlése"
+
+msgid "Delete statistics"
+msgstr "Statisztika törlése"
+
+msgid "Delete the saved Steam login?"
+msgstr "Törlöd a mentett Steam-bejelentkezést?"
+
+msgid "Deleted the saved Steam login."
+msgstr "A mentett Steam-bejelentkezés törölve."
+
+msgid "Deleted the session statistics."
+msgstr "A munkamenet-statisztikák törölve."
+
+msgid "Desktop notifications when a session ends."
+msgstr "Asztali értesítés, amikor egy munkamenet véget ér."
+
+msgid "Download"
+msgstr "Letöltés"
+
+msgid "Download the new version now?"
+msgstr "Letöltöd most az új verziót?"
+
+msgid "Downloading the translation for {language}..."
+msgstr "A(z) {language} fordítás letöltése..."
+
+msgid "Downloading update {version}..."
+msgstr "A(z) {version} frissítés letöltése..."
+
+msgid "Every start"
+msgstr "Minden indításkor"
+
+msgid "Export translation..."
+msgstr "Fordítás exportálása..."
+
+msgid "Farm now"
+msgstr "Farmolás most"
+
+msgid "Farming ends in {clock}"
+msgstr "A farmolás vége: {clock}"
+
+msgid "Farming {count} game(s)..."
+msgstr "{count} játék farmolása..."
+
+msgid "Farming..."
+msgstr "Farmolás..."
+
+msgid "Farms Steam trading card drops on Linux."
+msgstr "Steam játékkártyák farmolása Linuxon."
+
+msgid "Farms Steam trading card drops on {platform}."
+msgstr "Steam játékkártyák farmolása ezen: {platform}."
+
+msgid "Filter games"
+msgstr "Játékok szűrése"
+
+msgid "Found {games} game(s) with card drops left ({drops} cards total)."
+msgstr "Találtam {games} játékot hátralévő kártyákkal (összesen {drops} kártya)."
+
+msgid "Game time boost"
+msgstr "Játékidő-növelés"
+
+msgid "Games remaining: {count}"
+msgstr "Hátralévő játék: {count}"
+
+msgid "Idle indefinitely"
+msgstr "Korlátlan farmolás"
+
+msgid "Idle now"
+msgstr "Farmolás most"
+
+msgid "Idling failed."
+msgstr "A farmolás sikertelen."
+
+msgid "Idling finished."
+msgstr "A farmolás befejeződött."
+
+msgid "Idling stopped by user."
+msgstr "A farmolást a felhasználó leállította."
+
+msgid "Idling stopped."
+msgstr "A farmolás leállt."
+
+msgid "Idling..."
+msgstr "Farmolás folyamatban..."
+
+msgid "In your browser: DevTools -> Application -> Cookies -> steamcommunity.com. Copy both steamLoginSecure and sessionid. Cookies are login credentials - treat them like a password."
+msgstr "A böngésződben: Fejlesztői eszközök -> Application -> Cookies -> steamcommunity.com. Másold ki a steamLoginSecure és a sessionid sütit is. A sütik bejelentkezési adatok – kezeld őket jelszóként."
+
+msgid "Install translation..."
+msgstr "Fordítás telepítése..."
+
+msgid "Installed the translation for {language}."
+msgstr "A(z) {language} nyelvű fordítás telepítve."
+
+msgid "Installed the translation for {language}. Restart the program to apply it."
+msgstr "A(z) {language} nyelvű fordítás telepítve. Az alkalmazáshoz indítsd újra a programot."
+
+msgid "Language"
+msgstr "Nyelv"
+
+msgid "Language changed to {language}."
+msgstr "A nyelv erre váltott: {language}."
+
+msgid "Later"
+msgstr "Később"
+
+msgid "List"
+msgstr "Lista"
+
+msgid "Loading available translations..."
+msgstr "Elérhető fordítások betöltése..."
+
+msgid "Log"
+msgstr "Napló"
+
+msgid "Log file: {path}"
+msgstr "Naplófájl: {path}"
+
+msgid "Log in"
+msgstr "Bejelentkezés"
+
+msgid "Log in with cookies"
+msgstr "Bejelentkezés sütikkel"
+
+msgid "Log out"
+msgstr "Kijelentkezés"
+
+msgid "Logged in"
+msgstr "Bejelentkezve"
+
+msgid "Logged in to Steam."
+msgstr "Sikeres bejelentkezés a Steamre."
+
+msgid "Logged out of Steam."
+msgstr "Sikeres kijelentkezés a Steamről."
+
+msgid "Logging in as {username}..."
+msgstr "Bejelentkezés {username} felhasználóval..."
+
+msgid "Logging in with browser cookies..."
+msgstr "Bejelentkezés böngészősütikkel..."
+
+msgid "Logging in with cookies..."
+msgstr "Bejelentkezés sütikkel..."
+
+msgid "Logging in with the saved session token..."
+msgstr "Bejelentkezés a mentett munkamenet-tokennal..."
+
+msgid "Logging in..."
+msgstr "Bejelentkezés..."
+
+msgid "Login failed"
+msgstr "A bejelentkezés nem sikerült"
+
+msgid "Lost the connection to Steam, reconnecting..."
+msgstr "Megszakadt a kapcsolat a Steammel, újracsatlakozás..."
+
+msgid "Manual"
+msgstr "Kézikönyv"
+
+msgid "Mode"
+msgstr "Mód"
+
+msgid "Next check in {clock}"
+msgstr "Következő ellenőrzés: {clock}"
+
+msgid "Next drop check in {duration}..."
+msgstr "Következő kártyaellenőrzés: {duration} múlva..."
+
+msgid "No cover"
+msgstr "Nincs borító"
+
+msgid "No finished sessions yet."
+msgstr "Még nincs befejezett munkamenet."
+
+msgid "No translation index URL is configured (translation_url in config.toml)."
+msgstr "Nincs beállítva fordításlista-URL (translation_url a config.toml-ban)."
+
+msgid "No translations are available."
+msgstr "Nincs elérhető fordítás."
+
+msgid "No update URL is configured (update_url in config.toml)."
+msgstr "Nincs beállítva frissítési URL (update_url a config.toml-ban)."
+
+msgid "Not logged in"
+msgstr "Nincs bejelentkezve"
+
+msgid "Nothing to idle - all card drops collected."
+msgstr "Nincs mit idelni – minden kártya begyűjtve."
+
+msgid "Nothing to idle."
+msgstr "Nincs mit idelni."
+
+msgid "Notifications"
+msgstr "Értesítések"
+
+msgid "Now idling ({count}): {names}"
+msgstr "Most idelve ({count}): {names}"
+
+msgid "Open badge page"
+msgstr "Kitűzőoldal megnyitása"
+
+msgid "Options"
+msgstr "Beállítások"
+
+msgid "Password"
+msgstr "Jelszó"
+
+msgid "Paused - a game is running in your Steam client"
+msgstr "Szüneteltetve – játék fut a Steam kliensedben"
+
+msgid "Quit"
+msgstr "Kilépés"
+
+msgid "Reading badge pages..."
+msgstr "Kitűzőoldalak olvasása..."
+
+msgid "Ready."
+msgstr "Kész."
+
+msgid "Reconnected to Steam."
+msgstr "Újracsatlakoztál a Steamhez."
+
+msgid "Reload games"
+msgstr "Játékok újratöltése"
+
+msgid "Remove from the blacklist"
+msgstr "Eltávolítás a tiltólistáról"
+
+msgid "Removed app {app_id} from the blacklist."
+msgstr "A(z) {app_id} alkalmazás lekerült a tiltólistáról."
+
+msgid "Save a translation copy"
+msgstr "Fordítás másolatának mentése"
+
+msgid "Save login session"
+msgstr "Bejelentkezés mentése"
+
+msgid "Saved a translation copy to {path}."
+msgstr "A fordítás másolata ide mentve: {path}"
+
+msgid "Search game name or enter an app id"
+msgstr "Játék nevének keresése vagy app id megadása"
+
+msgid "Session: {cards} card(s) collected in {duration}."
+msgstr "Munkamenet: {cards} kártya begyűjtve {duration} alatt."
+
+msgid "Settings"
+msgstr "Beállítások"
+
+msgid "Show browser cookies"
+msgstr "Böngészősütik mutatása"
+
+msgid "Show password"
+msgstr "Jelszó megjelenítése"
+
+msgid "Show window"
+msgstr "Ablak megjelenítése"
+
+msgid "Special thanks"
+msgstr "Külön köszönet"
+
+msgid "Start farming"
+msgstr "Farmolás indítása"
+
+msgid "Start idling"
+msgstr "Farmolás indítása"
+
+msgid "Starts idling right after your games load."
+msgstr "A játékok betöltése után azonnal elkezdi a farmolást."
+
+msgid "Statistics"
+msgstr "Statisztika"
+
+msgid "Steam Game Farmer is up to date."
+msgstr "A Steam Game Farmer naprakész."
+
+msgid "Steam Game Farmer {version} ready."
+msgstr "Steam Game Farmer {version} készen áll."
+
+msgid "Steam Guard code"
+msgstr "Steam Guard kód"
+
+msgid "Steam Guard code was rejected ({result})."
+msgstr "A Steam Guard kódot elutasította a Steam ({result})."
+
+msgid "Steam Guard email code"
+msgstr "Steam Guard e-mail kód"
+
+msgid "Steam Guard entry cancelled."
+msgstr "A Steam Guard kód megadása megszakítva."
+
+msgid "Steam Guard mobile code"
+msgstr "Steam Guard mobil kód"
+
+msgid "Steam did not return a login key. Wait a minute and try again."
+msgstr "A Steam nem adott vissza bejelentkezési kulcsot. Várj egy percet, és próbáld újra."
+
+msgid "Steam keeps disconnecting this session. Stop the Steam client or wait a while, then start idling again."
+msgstr "A Steam folyamatosan bontja ezt a munkamenetet. Állítsd le a Steam klienst vagy várj egy kicsit, majd indítsd újra a farmolást."
+
+msgid "Steam login failed: {result}{suffix}"
+msgstr "A Steam-bejelentkezés nem sikerült: {result}{suffix}"
+
+msgid "Steam password"
+msgstr "Steam jelszó"
+
+msgid "Steam refused the web login: {error}"
+msgstr "A Steam elutasította a webes bejelentkezést: {error}"
+
+msgid "Steam rejected the username or password ({result})."
+msgstr "A Steam elutasította a felhasználónevet vagy a jelszót ({result})."
+
+msgid "Steam returned a malformed web login response."
+msgstr "A Steam hibás webes bejelentkezési választ adott."
+
+msgid "Steam user"
+msgstr "Steam felhasználó"
+
+msgid "Steam username"
+msgstr "Steam felhasználónév"
+
+msgid "Stop"
+msgstr "Leállítás"
+
+msgid "Stop after"
+msgstr "Leállítás ennyi idő után:"
+
+msgid "Stopping - close the window again when idling has stopped."
+msgstr "Leállítás – zárd be újra az ablakot, amikor a farmolás megállt."
+
+msgid "Stopping..."
+msgstr "Leállítás..."
+
+msgid "Submit"
+msgstr "Beküldés"
+
+msgid "Switching to {name}..."
+msgstr "Váltás erre: {name}..."
+
+msgid "Testers: {names}"
+msgstr "Tesztelők: {names}"
+
+msgid "The Steam login timed out. Try again."
+msgstr "A Steam-bejelentkezés időtúllépés miatt megszakadt. Próbáld újra."
+
+msgid "The language changed to {language}. Restart the program to apply it."
+msgstr "A nyelv erre váltott: {language}. Az alkalmazáshoz indítsd újra a programot."
+
+msgid "The login session is only saved for password logins."
+msgstr "A bejelentkezést csak jelszavas belépésnél menti el."
+
+msgid "The other Steam session stopped playing; resuming in {seconds} seconds."
+msgstr "A másik Steam-munkamenet befejezte a játékot; folytatás {seconds} másodperc múlva."
+
+msgid "The saved session could not be used. Please log in."
+msgstr "A mentett munkamenetet nem sikerült használni. Kérlek, jelentkezz be."
+
+msgid "The stored session token is removed. You will have to log in with your password or cookies next time."
+msgstr "A tárolt munkamenet-token törlődik. Legközelebb jelszóval vagy sütikkel kell bejelentkezned."
+
+msgid "Tick all"
+msgstr "Összes bejelölése"
+
+msgid "Translation ({language}): {names}"
+msgstr "Fordítás ({language}): {names}"
+
+msgid "Translation files (*.po *.mo)"
+msgstr "Fordításfájlok (*.po *.mo)"
+
+msgid "Translation files (*.po, *.mo)"
+msgstr "Fordításfájlok (*.po, *.mo)"
+
+msgid "Translation files are stored in {path} and loaded on startup."
+msgstr "A fordításfájlok itt találhatók: {path}, és indításkor töltődnek be."
+
+msgid "Untick all"
+msgstr "Összes kijelölésének törlése"
+
+msgid "Up to {count} games"
+msgstr "Legfeljebb {count} játék"
+
+msgid "Update available: {version}"
+msgstr "Elérhető frissítés: {version}"
+
+msgid "Update downloaded"
+msgstr "Frissítés letöltve"
+
+msgid "Update {version} downloaded to {path}. Close the program and install it."
+msgstr "A(z) {version} frissítés letöltve ide: {path}. Zárd be a programot, és telepítsd."
+
+msgid "Username"
+msgstr "Felhasználónév"
+
+msgid "Version {version}"
+msgstr "{version} verzió"
+
+msgid "Waiting {seconds} seconds before reconnecting."
+msgstr "{seconds} másodperc várakozás újracsatlakozás előtt."
+
+msgid "Weekly"
+msgstr "Hetente"
+
+msgid "Whitelist mode - press Ctrl+C to stop."
+msgstr "Fehérlista mód – a leállításhoz nyomd meg a Ctrl+C-t."
+
+msgid "Window hidden - Steam Game Farmer keeps running in the tray."
+msgstr "Az ablak elrejtve – a Steam Game Farmer tovább fut a tálcán."
+
+msgid "done"
+msgstr "kész"
+
+msgid "error: {message}"
+msgstr "hiba: {message}"
+
+msgid "minutes"
+msgstr "perc"
+
+msgid "sessionid value"
+msgstr "sessionid értéke"
+
+msgid "steamLoginSecure value"
+msgstr "steamLoginSecure értéke"
+
+msgid "warning: app {app_id} is not in your game list."
+msgstr "figyelmeztetés: a(z) {app_id} alkalmazás nincs a játéklistádon."
+
+msgid "warning: at most {count} games can be farmed at once."
+msgstr "figyelmeztetés: egyszerre legfeljebb {count} játék farmolható."
+
+msgid "warning: could not delete the statistics: {message}"
+msgstr "figyelmeztetés: nem sikerült törölni a statisztikákat: {message}"
+
+msgid "warning: could not download the update: {message}"
+msgstr "figyelmeztetés: nem sikerült letölteni a frissítést: {message}"
+
+msgid "warning: could not export the translation: {message}"
+msgstr "figyelmeztetés: nem sikerült exportálni a fordítást: {message}"
+
+msgid "warning: could not install the translation: {message}"
+msgstr "figyelmeztetés: nem sikerült telepíteni a fordítást: {message}"
+
+msgid "warning: could not load the Steam profile ({message}), using the saved data."
+msgstr "figyelmeztetés: nem sikerült betölteni a Steam-profilt ({message}), a mentett adatokat használjuk."
+
+msgid "warning: could not load the Steam profile: {message}"
+msgstr "figyelmeztetés: nem sikerült betölteni a Steam-profilt: {message}"
+
+msgid "warning: could not load the avatar (HTTP {status})."
+msgstr "figyelmeztetés: nem sikerült betölteni az avatart (HTTP {status})."
+
+msgid "warning: could not load the avatar: {message}"
+msgstr "figyelmeztetés: nem sikerült betölteni az avatart: {message}"
+
+msgid "warning: could not load translations: {message}"
+msgstr "figyelmeztetés: nem sikerült betölteni a fordításokat: {message}"
+
+msgid "warning: could not load your full game list: {message}"
+msgstr "figyelmeztetés: nem sikerült betölteni a teljes játéklistádat: {message}"
+
+msgid "warning: could not save the language: {message}"
+msgstr "figyelmeztetés: nem sikerült elmenteni a nyelvet: {message}"
+
+msgid "warning: could not save the session history: {message}"
+msgstr "figyelmeztetés: nem sikerült elmenteni a munkamenet-előzményeket: {message}"
+
+msgid "warning: could not save the state: {message}"
+msgstr "figyelmeztetés: nem sikerült elmenteni az állapotot: {message}"
+
+msgid "warning: enter your Steam username first."
+msgstr "figyelmeztetés: először add meg a Steam felhasználónevedet."
+
+msgid "warning: no avatar was found on the Steam profile."
+msgstr "figyelmeztetés: nem található profilkép a Steam-profilban."
+
+msgid "warning: no games selected."
+msgstr "figyelmeztetés: nincs kijelölt játék."
+
+msgid "warning: no tray icon: {message}"
+msgstr "figyelmeztetés: nincs tálcaikon: {message}"
+
+msgid "warning: stop idling before logging out."
+msgstr "figyelmeztetés: kijelentkezés előtt állítsd le a farmolást."
+
+msgid "warning: the avatar could not be displayed."
+msgstr "figyelmeztetés: az avatar nem jeleníthető meg."
+
+msgid "warning: update check failed: {message}"
+msgstr "figyelmeztetés: a frissítéskeresés nem sikerült: {message}"
+
+msgid "warning: {message}"
+msgstr "figyelmeztetés: {message}"
+
+msgid "{cards} card(s), {duration}, {rate} cards/h"
+msgstr "{cards} kártya, {duration}, {rate} kártya/óra"
+
+msgid "{count} drops"
+msgstr "{count} kártya"
+
+msgid "{count} game(s) loaded."
+msgstr "{count} játék betöltve."
+
+msgid "{prompt} (the previous code was wrong)"
+msgstr "{prompt} (az előző kód hibás volt)"
+
+msgid "{sessions} session(s), {cards} card(s), {duration} idled in total."
+msgstr "{sessions} munkamenet, {cards} kártya, összesen {duration} farmolás."
