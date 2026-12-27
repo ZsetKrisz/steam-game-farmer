@@ -13,6 +13,8 @@ from __future__ import annotations
 import base64
 import hashlib
 import json
+import os
+import sys
 import time
 from dataclasses import dataclass
 from pathlib import Path
@@ -120,6 +122,45 @@ def fetch_manifest(
     if len(response.content) > MAX_MANIFEST_SIZE:
         raise UpdateError("The update manifest is too large.")
     return parse_manifest(response.content, signature.text.strip(), key)
+
+
+INSTALL_TYPES = ("appimage", "windows", "package", "source")
+
+
+def install_type() -> str:
+    """How this copy was installed.
+
+    - ``appimage``: running from an AppImage ($APPIMAGE is set)
+    - ``windows``: a frozen Windows build (the exe next to _internal)
+    - ``package``: installed by a distro package manager (system Python)
+    - ``source``: a source checkout or a pip/virtualenv install
+    """
+    if os.environ.get("APPIMAGE"):
+        return "appimage"
+    if getattr(sys, "frozen", False):
+        return "windows" if sys.platform == "win32" else "appimage"
+
+    package_dir = Path(__file__).resolve().parent
+    parts = package_dir.parts
+    if (
+        ("site-packages" in parts or "dist-packages" in parts)
+        and sys.prefix in ("/usr", "/usr/local")
+        and sys.platform != "win32"
+    ):
+        return "package"
+    return "source"
+
+
+def install_hint(kind: str) -> str:
+    """A short, translated note on how to update this install type."""
+    from .i18n import _
+
+    return {
+        "appimage": _("Replace the AppImage with the downloaded file."),
+        "windows": _("Replace the program folder with the downloaded version."),
+        "package": _("It was installed by a package manager - update it there."),
+        "source": _("Update it with pip or git pull."),
+    }.get(kind, "")
 
 
 def check_for_update(

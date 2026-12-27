@@ -247,6 +247,9 @@ msgstr "A(z) {language} nyelvű fordítás telepítve."
 msgid "Installed the translation for {language}. Restart the program to apply it."
 msgstr "A(z) {language} nyelvű fordítás telepítve. Az alkalmazáshoz indítsd újra a programot."
 
+msgid "It was installed by a package manager - update it there."
+msgstr "Csomagkezelővel telepítetted – ott frissítsd."
+
 msgid "Language"
 msgstr "Nyelv"
 
@@ -381,6 +384,12 @@ msgstr "Eltávolítás a tiltólistáról"
 
 msgid "Removed app {app_id} from the blacklist."
 msgstr "A(z) {app_id} alkalmazás lekerült a tiltólistáról."
+
+msgid "Replace the AppImage with the downloaded file."
+msgstr "Cseréld le az AppImage-t a letöltött fájlra."
+
+msgid "Replace the program folder with the downloaded version."
+msgstr "Cseréld le a program mappáját a letöltött verzióra."
 
 msgid "Save a translation copy"
 msgstr "Fordítás másolatának mentése"
@@ -537,6 +546,9 @@ msgstr "Elérhető frissítés: {version}"
 
 msgid "Update downloaded"
 msgstr "Frissítés letöltve"
+
+msgid "Update it with pip or git pull."
+msgstr "Frissítsd pip-pel vagy git pull-lal."
 
 msgid "Update {version} downloaded to {path}. Close the program and install it."
 msgstr "A(z) {version} frissítés letöltve ide: {path}. Zárd be a programot, és telepítsd."

@@ -202,3 +202,41 @@ def test_download_update_rejects_bad_checksum(tmp_path: Path) -> None:
         download_update(info, tmp_path / "updates", session=FakeSession(b"evil"))
 
     assert not (tmp_path / "updates" / "file.whl").exists()
+
+
+def test_install_type_appimage(monkeypatch) -> None:
+    from steam_game_farmer.updater import install_type
+
+    monkeypatch.setenv("APPIMAGE", "/tmp/Steam_Game_Farmer.AppImage")
+    assert install_type() == "appimage"
+
+
+def test_install_type_windows_frozen(monkeypatch) -> None:
+    from steam_game_farmer.updater import install_type
+
+    monkeypatch.delenv("APPIMAGE", raising=False)
+    monkeypatch.setattr("sys.frozen", True, raising=False)
+    monkeypatch.setattr("sys.platform", "win32")
+    assert install_type() == "windows"
+
+
+def test_install_type_source(monkeypatch) -> None:
+    from steam_game_farmer.updater import install_type
+
+    monkeypatch.delenv("APPIMAGE", raising=False)
+    monkeypatch.delattr("sys.frozen", raising=False)
+    assert install_type() == "source"
+
+
+def test_install_type_package(monkeypatch) -> None:
+    from steam_game_farmer.updater import install_type
+
+    monkeypatch.delenv("APPIMAGE", raising=False)
+    monkeypatch.delattr("sys.frozen", raising=False)
+    monkeypatch.setattr("sys.prefix", "/usr")
+    monkeypatch.setattr("sys.platform", "linux")
+    monkeypatch.setattr(
+        "steam_game_farmer.updater.Path",
+        lambda *_args: Path("/usr/lib/python3.14/site-packages/steam_game_farmer/updater.py"),
+    )
+    assert install_type() == "package"

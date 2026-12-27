@@ -81,7 +81,13 @@ from .state import (
 )
 from .steam_client import LOGIN_TOKEN_FILE, SteamBackend
 from .tray import TrayIcon
-from .updater import check_for_update, download_update, update_due
+from .updater import (
+    check_for_update,
+    download_update,
+    install_hint,
+    install_type,
+    update_due,
+)
 
 MODES = ("multi", "single", "fast")
 FARMER_MAX_GAMES = 10
@@ -3173,9 +3179,11 @@ class IdleMasterWindow(Gtk.ApplicationWindow):
         self._append_log(title)
         self._notify(title, info.notes or _("A new version can be downloaded."))
 
+        hint = install_hint(install_type())
+        detail = "\n".join(part for part in (info.notes, hint) if part)
         dialog = Gtk.AlertDialog(
             message=title,
-            detail=info.notes or _("Download the new version now?"),
+            detail=detail or _("Download the new version now?"),
             buttons=[_("Later"), _("Download")],
             cancel_button=0,
             default_button=1,

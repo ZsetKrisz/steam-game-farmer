@@ -31,7 +31,12 @@ from .logging_setup import setup_logging
 from .manual import load_manual
 from .state import append_history, load_history
 from .steam_client import SteamBackend
-from .updater import UpdateError, check_for_update
+from .updater import (
+    UpdateError,
+    check_for_update,
+    install_hint,
+    install_type,
+)
 
 
 def _enable_utf8_output() -> None:
@@ -343,6 +348,7 @@ def main(argv: list[str] | None = None) -> int:
             else:
                 console.info(f"Update available: {info.version}")
                 console.info(info.url)
+                console.info(install_hint(install_type()))
             return 0
         return run(config, config_path, args, console)
     except ConfigError as exc:

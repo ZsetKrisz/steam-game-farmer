@@ -105,7 +105,7 @@ from .state import (
     state_file,
 )
 from .steam_client import SteamBackend
-from .updater import check_for_update, update_due
+from .updater import check_for_update, install_hint, install_type, update_due
 
 MODES = ("multi", "single", "fast")
 FARMER_MAX_GAMES = 10
@@ -2428,6 +2428,7 @@ class MainWindow(QMainWindow):
             return
         self._console.line(_("Update available: {version}").format(version=info.version))
         self._console.line(info.url)
+        self._console.line(install_hint(install_type()))
 
     # -- saved login (auto login) ---------------------------------------------
 

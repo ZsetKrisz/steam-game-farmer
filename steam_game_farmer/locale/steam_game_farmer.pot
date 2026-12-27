@@ -244,6 +244,9 @@ msgstr ""
 msgid "Installed the translation for {language}. Restart the program to apply it."
 msgstr ""
 
+msgid "It was installed by a package manager - update it there."
+msgstr ""
+
 msgid "Language"
 msgstr ""
 
@@ -377,6 +380,12 @@ msgid "Remove from the blacklist"
 msgstr ""
 
 msgid "Removed app {app_id} from the blacklist."
+msgstr ""
+
+msgid "Replace the AppImage with the downloaded file."
+msgstr ""
+
+msgid "Replace the program folder with the downloaded version."
 msgstr ""
 
 msgid "Save a translation copy"
@@ -533,6 +542,9 @@ msgid "Update available: {version}"
 msgstr ""
 
 msgid "Update downloaded"
+msgstr ""
+
+msgid "Update it with pip or git pull."
 msgstr ""
 
 msgid "Update {version} downloaded to {path}. Close the program and install it."
