@@ -38,7 +38,7 @@ MAX_MANIFEST_SIZE = 64 * 1024
 # (OpenSSH format, e.g. "ssh-ed25519 AAAA...").
 # Leaving it empty disables the update check.
 PUBLIC_KEY = (
-    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPjCRpUAdq4mAx2WZF/StHVMvFnUNxRqLKdnBkeQUhcp"
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHKqdfUW9bvUgtca8mFFfx92EnXVp/X1leyCZqdXrkUY"
 )
 
 
