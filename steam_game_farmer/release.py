@@ -65,6 +65,11 @@ def build_manifest(
             }
             for kind, (file_path, artifact_url) in artifacts.items()
         }
+        # Older app versions only understand the single top-level artifact,
+        # so keep those fields pointing at the first one.
+        _first_kind, (first_file, first_url) = next(iter(artifacts.items()))
+        data["url"] = first_url
+        data["sha256"] = hashlib.sha256(Path(first_file).read_bytes()).hexdigest()
     else:
         if artifact is None:
             raise SystemExit("No artifact given")
