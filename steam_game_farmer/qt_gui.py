@@ -2298,7 +2298,7 @@ class MainWindow(QMainWindow):
         layout.addWidget(view)
         dialog.exec()
 
-    TESTER_CREDITS: tuple[str, ...] = ()
+    TESTER_CREDITS: tuple[str, ...] = ("Nemasag",)
     TRANSLATOR_CREDITS: ClassVar[dict[str, str]] = {}
 
     TECHNOLOGIES = (

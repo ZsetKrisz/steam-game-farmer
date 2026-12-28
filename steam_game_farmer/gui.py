@@ -884,6 +884,8 @@ class IdleMasterWindow(Gtk.ApplicationWindow):
             if entry.selected
         }
         search = self._farmer_search_text
+        status_text = self.status_label.get_text()
+        activity_kind = self._activity_kind
 
         self._rows.clear()
         self._capsule_cards.clear()
@@ -907,6 +909,11 @@ class IdleMasterWindow(Gtk.ApplicationWindow):
             self._show_profile(self._profile)
         if self._badges:
             self._populate_games()
+        # The widgets were recreated: restore the status text and light.
+        self.status_label.set_text(status_text)
+        self._activity_kind = None
+        if activity_kind is not None:
+            self._set_activity(activity_kind, remember=False)
         self._update_buttons()
 
     # -- blacklist view ----------------------------------------------
@@ -1424,7 +1431,7 @@ class IdleMasterWindow(Gtk.ApplicationWindow):
         window.present()
 
     # Add names here to credit testers / translators:
-    TESTER_CREDITS: tuple[str, ...] = ()
+    TESTER_CREDITS: tuple[str, ...] = ("Nemasag",)
     TRANSLATOR_CREDITS: ClassVar[dict[str, str]] = {}
 
     TECHNOLOGIES = (
