@@ -1,14 +1,14 @@
 {
-  "version": "0.9.3",
-  "notes": "0.9.3",
+  "version": "0.9.4",
+  "notes": "0.9.4",
   "artifacts": {
     "appimage": {
-      "url": "https://github.com/ZsetKrisz/steam-game-farmer/releases/download/v0.9.3/Steam_Game_Farmer-0.9.3-x86_64.AppImage",
-      "sha256": "338f186a852cbe1c418b72d35d9300eba173cc5934fcfff0277d4266565b9348"
+      "url": "https://github.com/ZsetKrisz/steam-game-farmer/releases/download/v0.9.4/Steam_Game_Farmer-0.9.4-x86_64.AppImage",
+      "sha256": "1dab6a2db86dd72d24c7bf57f9bb023fca25bd66e950696afafe32ed55b45795"
     },
     "windows": {
-      "url": "https://github.com/ZsetKrisz/steam-game-farmer/releases/download/v0.9.3/SteamGameFarmer-0.9.3-win64.zip",
-      "sha256": "a4afeddffe69a4468bd4acef5a6b621883c7fc833e9cd91218e05a78c766bf6a"
+      "url": "https://github.com/ZsetKrisz/steam-game-farmer/releases/download/v0.9.4/SteamGameFarmer-0.9.4-win64.zip",
+      "sha256": "eee31b0a4c05e947b5452aa085fe725a619a717b30c7d20a023b1cea6bbc0975"
     }
   }
 }
