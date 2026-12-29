@@ -42,7 +42,7 @@ cd "$PROJECT"
 echo "==> dependencies"
 WIN_WHEEL_DIR="Z:\\$(echo "$WHEEL_DIR" | sed 's|^/||; s|/|\\\\|g')"
 wine "$WINPY/python.exe" -m pip install --no-warn-script-location \
-    --no-build-isolation --force-reinstall --no-deps \
+    --no-build-isolation --force-reinstall \
     "$WIN_WHEEL_DIR\\steam_game_farmer-$VERSION-py3-none-any.whl" \
     pyinstaller PySide6-Essentials shiboken6 pywin32-ctypes pefile altgraph
 
