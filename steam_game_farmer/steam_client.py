@@ -519,6 +519,10 @@ class SteamBackend:
             result = self._um_result(response)
             if result == EResult.OK:
                 break
+            if result == EResult.DuplicateRequest:
+                # The code was already accepted for this session (for
+                # example after a double submit) - poll for the result.
+                break
             if result in (
                 EResult.InvalidLoginAuthCode,
                 EResult.TwoFactorCodeMismatch,

@@ -613,3 +613,29 @@ def test_is_steam_url() -> None:
     assert not _is_steam_url("http://steamcommunity.com/login/transfer")
     assert not _is_steam_url("https://evil.example.com/steamcommunity.com")
     assert not _is_steam_url("https://steamcommunity.com.evil.example/x")
+
+
+def test_modern_auth_tolerates_duplicate_request(backend, monkeypatch) -> None:
+    from steam.protobufs import steammessages_auth_pb2 as auth
+
+    begin = _begin_response([3])  # device code
+    calls = _fake_auth_response(backend, begin)
+
+    def fake(method_name, params, timeout=30):
+        calls.append((method_name, params))
+        if method_name == "Authentication.UpdateAuthSessionWithSteamGuardCode#1":
+            body = auth.CAuthentication_UpdateAuthSessionWithSteamGuardCode_Response()
+            header = type("Header", (), {"eresult": 29})()  # DuplicateRequest
+            return type("Response", (), {"proto": True, "header": header, "body": body})()
+        if method_name == "Authentication.GetPasswordRSAPublicKey#1":
+            return _real_fake(method_name, params)
+        return _real_fake(method_name, params)
+
+    _real_fake = backend._send_um_unauthed
+    backend._send_um_unauthed = fake
+    backend._code_provider = lambda is_2fa, mismatch: "12345"
+
+    token, _steam_id = backend._modern_auth("alice", "secret")
+
+    # The duplicate submit is not an error: the session is polled and succeeds.
+    assert token == "refresh-token"
