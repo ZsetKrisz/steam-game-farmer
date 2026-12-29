@@ -199,9 +199,6 @@ msgstr ""
 msgid "Code from email or mobile app"
 msgstr ""
 
-msgid "Confirm the login in the Steam mobile app if it asks."
-msgstr ""
-
 msgid "Copyright (c) 2026 Krisztian Zs. <zsetkrisz@gmail.com> - AGPL-3.0-or-later,\nsee LICENSE."
 msgstr ""
 
@@ -680,6 +677,9 @@ msgid "Whitelist mode - press Ctrl+C to stop."
 msgstr ""
 
 msgid "Window hidden - Steam Game Farmer keeps running in the tray."
+msgstr ""
+
+msgid "You can also approve the login in the Steam mobile app instead of entering a code."
 msgstr ""
 
 msgid "```sh\nsteam-game-farmer                     # farm all games with drops left\nsteam-game-farmer --mode single\nsteam-game-farmer --farm 440,570      # game time boost\nsteam-game-farmer --stats\nsteam-game-farmer --check-updates\nsteam-game-farmer --manual\n```"

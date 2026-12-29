@@ -202,9 +202,6 @@ msgstr "Bezáráskor a tálcára"
 msgid "Code from email or mobile app"
 msgstr "Kód e-mailből vagy a mobilalkalmazásból"
 
-msgid "Confirm the login in the Steam mobile app if it asks."
-msgstr "Ha a Steam mobilalkalmazás kéri, erősítsd meg ott a bejelentkezést."
-
 msgid "Copyright (c) 2026 Krisztian Zs. <zsetkrisz@gmail.com> - AGPL-3.0-or-later,\nsee LICENSE."
 msgstr "Copyright (c) 2026 Krisztian Zs. <zsetkrisz@gmail.com> – AGPL-3.0-or-later,\nlásd a LICENSE fájlt."
 
@@ -685,6 +682,9 @@ msgstr "Fehérlista mód – a leállításhoz nyomd meg a Ctrl+C-t."
 msgid "Window hidden - Steam Game Farmer keeps running in the tray."
 msgstr "Az ablak elrejtve – a Steam Game Farmer tovább fut a tálcán."
 
+msgid "You can also approve the login in the Steam mobile app instead of entering a code."
+msgstr "A bejelentkezést a Steam mobilalkalmazásban is jóváhagyhatod kód megadása helyett."
+
 msgid "```sh\nsteam-game-farmer                     # farm all games with drops left\nsteam-game-farmer --mode single\nsteam-game-farmer --farm 440,570      # game time boost\nsteam-game-farmer --stats\nsteam-game-farmer --check-updates\nsteam-game-farmer --manual\n```"
 msgstr "```sh\nsteam-game-farmer                     # minden hátralévő kártyás játék farmolása\nsteam-game-farmer --mode single\nsteam-game-farmer --farm 440,570      # játékidő-növelés\nsteam-game-farmer --stats\nsteam-game-farmer --check-updates\nsteam-game-farmer --manual\n```"
 
@@ -789,6 +789,3 @@ msgstr "{prompt} (az előző kód hibás volt)"
 
 msgid "{sessions} session(s), {cards} card(s), {duration} idled in total."
 msgstr "{sessions} munkamenet, {cards} kártya, összesen {duration} farmolás."
-
-msgid "Choose a language:"
-msgstr "Válassz nyelvet:"

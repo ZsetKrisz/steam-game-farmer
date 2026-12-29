@@ -504,6 +504,13 @@ class SteamBackend:
         }
 
         mismatch = False
+        if GUARD_DEVICE_CONFIRMATION in guard_types:
+            self.console.info(
+                _(
+                    "You can also approve the login in the Steam mobile app "
+                    "instead of entering a code."
+                )
+            )
         while guard_types & {GUARD_EMAIL_CODE, GUARD_DEVICE_CODE}:
             is_2fa = GUARD_DEVICE_CODE in guard_types
             code = self._request_code(is_2fa=is_2fa, mismatch=mismatch)
@@ -534,11 +541,6 @@ class SteamBackend:
             name = getattr(result, "name", str(result))
             raise SteamLoginError(
                 _("Steam Guard code was rejected ({result}).").format(result=name)
-            )
-
-        if GUARD_DEVICE_CONFIRMATION in guard_types:
-            self.console.info(
-                _("Confirm the login in the Steam mobile app if it asks.")
             )
 
         deadline = time.monotonic() + 300
