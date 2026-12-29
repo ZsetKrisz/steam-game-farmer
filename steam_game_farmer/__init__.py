@@ -4,7 +4,7 @@
 """Steam Game Farmer - farms Steam trading card drops on Linux."""
 
 __app_name__ = "Steam Game Farmer"
-__version__ = "0.9.4"
+__version__ = "0.9.5"
 
 # What the official Steam client sends with its web requests. Using the same
 # header makes Steam treat our requests exactly like the client's.

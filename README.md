@@ -67,6 +67,10 @@ steam-game-farmer --username your_steam_account
 ```
 
 You will be asked for your password and, if needed, a Steam Guard code.
+When Steam Guard is active you can simply **approve the login in the Steam
+mobile app** - no code is needed then - or enter the e-mailed / mobile code
+**once**. Submitting a code while the app approval is still pending is
+harmless: the login continues as soon as you approve it.
 Login uses Steam's modern client authentication; the resulting session token
 is stored if the feature is enabled, so later runs do not need the password.
 A sentry file is kept there as well.
